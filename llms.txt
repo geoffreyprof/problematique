@@ -1,0 +1,72 @@
+# Survivre à ta problématique
+
+> Outil gratuit, en français, pour aider les étudiantes et étudiants universitaires à construire leur problématique de recherche, leur équation de recherche et leur méthodologie, étape par étape. Le site ne rédige rien à la place de l'étudiant : il guide sa réflexion. Créé par Geoffrey Da Costa, docteur en communication (Université de Montréal), auteur de la chaîne YouTube « Survivre aux Sciences Humaines – Prof 2.0 ».
+
+## Outils interactifs
+
+- [Construire sa problématique](https://geoffreyprof.github.io/problematique/index.html#atelier): 8 étapes guidées, avec des exemples dans 30 disciplines.
+- [Construire son équation de recherche](https://geoffreyprof.github.io/problematique/index.html#ressources): plan de concepts et opérateurs booléens.
+- [Choisir sa méthode de collecte](https://geoffreyprof.github.io/problematique/index.html#methodologie): questions pas à pas vers l'outil adapté.
+
+## Guides
+
+- [C'est quoi, une problématique de recherche ?](https://geoffreyprof.github.io/problematique/guides/problematique.html): Définition simple de la problématique : à quoi elle sert, ce qu'elle est et n'est pas, et sa structure en entonnoir, du sujet à la question de recherche.
+- [C'est quoi, une équation de recherche ?](https://geoffreyprof.github.io/problematique/guides/equation-de-recherche.html): Comment combiner tes mots clés avec ET, OU, SAUF, les guillemets et la troncature pour trouver des articles scientifiques dans une base de données.
+- [Plagiat, IA, vol d'idées : écris en toute confiance](https://geoffreyprof.github.io/problematique/guides/ecrire-en-confiance.html): Le site ne rédige rien à ta place et ne collecte aucune donnée. Réponses aux peurs du plagiat, de l'IA et du vol d'idées.
+
+## Glossaire de la méthodologie
+
+- [Analyse de contenu](https://geoffreyprof.github.io/problematique/glossaire/analyse-de-contenu.html): Classer et souvent compter les éléments d'un corpus selon des catégories.
+- [Analyse thématique](https://geoffreyprof.github.io/problematique/glossaire/analyse-thematique.html): Repérer les idées qui reviennent dans tes données et les regrouper en grands thèmes.
+- [Article révisé par les pairs](https://geoffreyprof.github.io/problematique/glossaire/article-revise-par-les-pairs.html): Un article scientifique lu et validé par d'autres chercheur·es avant sa publication. C'est la source la plus fiable pour ton travail.
+- [Base de données](https://geoffreyprof.github.io/problematique/glossaire/base-de-donnees.html): Un moteur de recherche spécialisé qui contient des articles scientifiques. Ta bibliothèque universitaire y donne accès.
+- [Cadre théorique](https://geoffreyprof.github.io/problematique/glossaire/cadre-theorique.html): Les théories et les concepts sur lesquels tu t'appuies pour regarder ton phénomène. C'est tes lunettes de recherche.
+- [Certificat d'éthique](https://geoffreyprof.github.io/problematique/glossaire/certificat-d-ethique.html): L'approbation de ton projet par le comité d'éthique de ton université. Il est souvent obligatoire avant de recueillir des données auprès de personnes.
+- [Codage](https://geoffreyprof.github.io/problematique/glossaire/codage.html): Donner une étiquette, un « code », aux passages de tes données qui parlent de la même idée.
+- [Collecte de données](https://geoffreyprof.github.io/problematique/glossaire/collecte-de-donnees.html): L'étape où tu recueilles tes informations sur le terrain : entrevues, questionnaires, observations, documents.
+- [Concept](https://geoffreyprof.github.io/problematique/glossaire/concept.html): Une idée abstraite que tu étudies et que tu dois définir. Chaque concept important de ta question doit être défini dans ton travail.
+- [Confidentialité](https://geoffreyprof.github.io/problematique/glossaire/confidentialite.html): La protection de l'identité des participant·es et de leurs données.
+- [Consentement libre et éclairé](https://geoffreyprof.github.io/problematique/glossaire/consentement-libre-et-eclaire.html): L'accord d'une personne à participer, après avoir compris à quoi sert la recherche. Elle peut se retirer à tout moment.
+- [Corpus](https://geoffreyprof.github.io/problematique/glossaire/corpus.html): L'ensemble des documents que tu analyses.
+- [Corrélation](https://geoffreyprof.github.io/problematique/glossaire/correlation.html): Un lien entre deux variables : quand l'une change, l'autre change aussi. Attention, une corrélation ne prouve pas une cause.
+- [Descripteur](https://geoffreyprof.github.io/problematique/glossaire/descripteur.html): Un mot-clé officiel choisi par une base de données pour classer les articles. La liste de ces mots s'appelle un thésaurus.
+- [Échantillon](https://geoffreyprof.github.io/problematique/glossaire/echantillon.html): Les personnes que tu interroges ou observes vraiment, choisies dans ta population.
+- [Entrevue semi-dirigée](https://geoffreyprof.github.io/problematique/glossaire/entrevue-semi-dirigee.html): Une entrevue guidée par quelques thèmes et questions, mais où tu suis le fil de la personne. C'est la plus utilisée en sciences humaines.
+- [Équation de recherche](https://geoffreyprof.github.io/problematique/glossaire/equation-de-recherche.html): La phrase que tu tapes dans une base de données pour trouver des articles. Elle combine tes mots-clés avec des opérateurs comme ET et OU.
+- [Expression exacte](https://geoffreyprof.github.io/problematique/glossaire/expression-exacte.html): Des mots placés entre guillemets, pour les chercher ensemble et dans cet ordre.
+- [Gestionnaire de références](https://geoffreyprof.github.io/problematique/glossaire/gestionnaire-de-references.html): Un logiciel qui garde tes sources et crée ta bibliographie automatiquement, selon la norme demandée.
+- [Hypothèse](https://geoffreyprof.github.io/problematique/glossaire/hypothese.html): Ce que tu t'attends à trouver, et que tu vas vérifier. On la formule surtout en recherche quantitative.
+- [Lacune](https://geoffreyprof.github.io/problematique/glossaire/lacune.html): Ce que les recherches existantes n'ont pas encore étudié, ou ont peu étudié. On dit aussi « zone d'ombre ». C'est elle qui justifie ta recherche.
+- [Méthodes mixtes](https://geoffreyprof.github.io/problematique/glossaire/methodes-mixtes.html): Une recherche qui combine le qualitatif et le quantitatif.
+- [Méthodologie](https://geoffreyprof.github.io/problematique/glossaire/methodologie.html): La façon dont tu vas recueillir et analyser tes données pour répondre à ta question.
+- [Mot-clé](https://geoffreyprof.github.io/problematique/glossaire/mot-cle.html): Un mot important de ta question, que tu utilises pour chercher des documents.
+- [Objectif de recherche](https://geoffreyprof.github.io/problematique/glossaire/objectif-de-recherche.html): Ce que ta recherche va faire, concrètement, pour répondre à ta question. Il commence souvent par un verbe : décrire, comprendre, comparer, mesurer.
+- [Opérateurs booléens](https://geoffreyprof.github.io/problematique/glossaire/operateurs-booleens.html): Les petits mots qui relient tes mots-clés. ET (AND) réduit les résultats, OU (OR) les élargit, SAUF (NOT) en retire.
+- [Pertinence scientifique](https://geoffreyprof.github.io/problematique/glossaire/pertinence-scientifique.html): Ce que ta recherche apporte aux connaissances : combler une lacune, tester une théorie dans un nouveau contexte.
+- [Pertinence sociale](https://geoffreyprof.github.io/problematique/glossaire/pertinence-sociale.html): Ce que ta recherche apporte à la société : aux personnes concernées, aux intervenant·es, aux politiques publiques.
+- [Phénomène](https://geoffreyprof.github.io/problematique/glossaire/phenomene.html): Ce que tu observes dans la réalité et que tu veux étudier : un comportement, une expérience, une situation.
+- [Plan de concepts](https://geoffreyprof.github.io/problematique/glossaire/plan-de-concepts.html): Un tableau qui range les concepts de ta question, avec leurs synonymes en français et en anglais. Il sert à construire ton équation de recherche.
+- [Population](https://geoffreyprof.github.io/problematique/glossaire/population.html): Tout le groupe que tu étudies.
+- [Problématique](https://geoffreyprof.github.io/problematique/glossaire/problematique.html): Le texte qui montre pourquoi ta recherche est nécessaire. Il part de ce que l'on sait, montre ce que l'on ne sait pas encore, puis pose ta question de recherche.
+- [Question de recherche](https://geoffreyprof.github.io/problematique/glossaire/question-de-recherche.html): La question précise à laquelle ta recherche va répondre. Elle doit être claire, faisable et ouverte.
+- [Recension des écrits](https://geoffreyprof.github.io/problematique/glossaire/recension-des-ecrits.html): La synthèse des recherches déjà publiées sur ton sujet. En France, on parle souvent d'« état de l'art » ; ailleurs, de « revue de littérature ».
+- [Recherche qualitative](https://geoffreyprof.github.io/problematique/glossaire/recherche-qualitative.html): Une recherche qui cherche à comprendre en profondeur un vécu, un sens, des raisons. Les données sont des mots, des récits, des images.
+- [Recherche quantitative](https://geoffreyprof.github.io/problematique/glossaire/recherche-quantitative.html): Une recherche qui mesure un phénomène, le compare ou teste un lien. Les données sont des chiffres.
+- [Représentativité](https://geoffreyprof.github.io/problematique/glossaire/representativite.html): Un échantillon est représentatif quand il ressemble à la population. C'est ce qui permet de généraliser en quantitatif.
+- [Résultat significatif](https://geoffreyprof.github.io/problematique/glossaire/resultat-significatif.html): Un résultat qui a très peu de chances d'être dû au hasard, selon un test statistique.
+- [Saturation des données](https://geoffreyprof.github.io/problematique/glossaire/saturation-des-donnees.html): Le moment où les nouvelles entrevues n'apportent plus d'idées nouvelles. En qualitatif, c'est souvent là que tu arrêtes ta collecte.
+- [Statistiques descriptives](https://geoffreyprof.github.io/problematique/glossaire/statistiques-descriptives.html): Des chiffres qui résument tes données : pourcentages, moyennes, écarts.
+- [Statistiques inférentielles](https://geoffreyprof.github.io/problematique/glossaire/statistiques-inferentielles.html): Des tests qui permettent de généraliser tes résultats à la population, ou de vérifier un lien entre des variables.
+- [Sujet de recherche](https://geoffreyprof.github.io/problematique/glossaire/sujet-de-recherche.html): Le thème général de ton travail. Il est large : il faudra le préciser pour arriver à une question.
+- [Transcription](https://geoffreyprof.github.io/problematique/glossaire/transcription.html): Mettre par écrit, mot à mot, une entrevue enregistrée. C'est la première étape de l'analyse qualitative.
+- [Troncature](https://geoffreyprof.github.io/problematique/glossaire/troncature.html): Le symbole * placé à la fin d'un mot pour trouver toutes ses variantes.
+- [Variable](https://geoffreyprof.github.io/problematique/glossaire/variable.html): Une caractéristique que tu mesures et qui peut changer d'une personne à l'autre.
+- [Épistémologie](https://geoffreyprof.github.io/problematique/glossaire/epistemologie.html): La réflexion sur la façon dont on produit des connaissances. Elle décrit ta posture de chercheuse ou de chercheur : ta façon de voir la réalité et la science.
+- [Opérationnaliser un concept](https://geoffreyprof.github.io/problematique/glossaire/operationnaliser-un-concept.html): Traduire un concept abstrait en éléments concrets que tu peux observer ou mesurer sur le terrain.
+- [Récit de vie](https://geoffreyprof.github.io/problematique/glossaire/recit-de-vie.html): Une méthode où une personne raconte son parcours sur une longue période. On parle aussi d'entretien narratif ou d'approche biographique.
+- [Analyse de discours](https://geoffreyprof.github.io/problematique/glossaire/analyse-de-discours.html): L'étude de la façon dont un texte ou une parole construit du sens : les mots choisis, les tournures, ce qui est dit et ce qui est tu.
+- [Sémiologie](https://geoffreyprof.github.io/problematique/glossaire/semiologie.html): L'étude des signes et de leur sens : images, couleurs, symboles, mots.
+
+## Optional
+
+- [Chaîne YouTube Prof 2.0](https://www.youtube.com/@geoffreyprof30): plus de 150 vidéos de méthodologie.
