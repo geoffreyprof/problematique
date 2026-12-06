@@ -1201,6 +1201,10 @@ main .profile{background:var(--surface)!important;border-color:#E2D5C3!important
   .live-grid>*:not(.live-side)~*:not(.live-side){margin-top:18px}
   #page-accueil>section>.wrap{max-width:1240px}
 }
+/* Une seule colonne partout : tous les blocs se suivent de haut en bas */
+.live-grid,#tree,#fields .field{display:block!important}
+.live-grid>.live-side,#tree>#methDraft,#fields .field>.help-ex{position:static!important;max-height:none!important;overflow:visible!important;grid-column:auto!important;grid-row:auto!important;margin-top:18px}
+#atelier>.wrap,#plan>.wrap,#methodologie>.wrap,#page-accueil>section>.wrap{max-width:1040px!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
