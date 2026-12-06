@@ -1202,8 +1202,9 @@ main .profile{background:var(--surface)!important;border-color:#E2D5C3!important
   #page-accueil>section>.wrap{max-width:1240px}
 }
 /* Une seule colonne partout : tous les blocs se suivent de haut en bas */
-.live-grid,#tree,#fields .field{display:block!important}
-.live-grid>.live-side,#tree>#methDraft,#fields .field>.help-ex{position:static!important;max-height:none!important;overflow:visible!important;grid-column:auto!important;grid-row:auto!important;margin-top:18px}
+.live-grid,#tree{display:block!important}
+#fields .field{grid-template-columns:minmax(0,1fr)!important}
+.live-grid>.live-side,#tree>#methDraft{margin-top:28px!important;position:static!important;max-height:none!important;overflow:visible!important;grid-column:auto!important;grid-row:auto!important}
 #atelier>.wrap,#plan>.wrap,#methodologie>.wrap,#page-accueil>section>.wrap{max-width:1040px!important}
 </style>
 
@@ -5506,7 +5507,7 @@ document.addEventListener("click", e=>{
   mk("#atelier .fields", ["#preview", "#draft"]);
   mk("#plan > .wrap", [".equation", "#pTrail"]);
   const tab = window.matchMedia("(min-width:760px) and (max-width:1199px)");
-  const openEx = () => document.querySelectorAll("#fields .help-ex").forEach(d => { if(tab.matches) d.open = true; });
+  const openEx = () => {};
   openEx(); try { tab.addEventListener("change", openEx); } catch(e){}
 })();
 function route(){
