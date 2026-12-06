@@ -1195,6 +1195,12 @@ main > .wrap, main > section > .wrap{position:relative;z-index:1}
 footer a, .gl-also a, main p > a:not(.btn){color:#6E3115}
 main .profile{background:var(--surface)!important;border-color:#E2D5C3!important}
 .gl-page{display:inline-block;margin-top:6px;font-size:.9rem;color:#6E3115}
+/* Correctif tablette : pas de lignes vides dans la grille, blocs alignés */
+@media (min-width:1200px){
+  .live-grid{row-gap:0!important}
+  .live-grid>*:not(.live-side)~*:not(.live-side){margin-top:18px}
+  #page-accueil>section>.wrap{max-width:1240px}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
