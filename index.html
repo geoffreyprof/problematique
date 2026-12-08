@@ -1220,6 +1220,7 @@ footer .lic{font-size:.9rem}
 /* Aide personnalisée cachée pour l'instant */
 nav a[href="#aide"],.journey-steps li:has(a[href="#relecture"]),a.btn[href="#relecture"]{display:none!important}
 .disc-note{font-size:.95rem;margin:2px 0 10px;line-height:1.5}
+.qw-small{font-size:16px;padding:6px 2px;color:var(--muted)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1451,8 +1452,8 @@ nav a[href="#aide"],.journey-steps li:has(a[href="#relecture"]),a.btn[href="#rel
     <div class="wrap">
       <div class="journey">
         <span class="tag">Ton parcours</span>
-        <ol class="journey-steps"><li class="done"><a href="#atelier"><span class="j-num">1</span><span>Ta problématique</span></a></li><li class="current"><a href="#ressources"><span class="j-num">2</span><span>Ton équation de recherche</span></a></li><li class=""><a href="#methodologie"><span class="j-num">3</span><span>Ta méthodologie</span></a></li><li class=""><a href="#projet"><span class="j-num">4</span><span>Ton projet complet</span></a></li><li class=""><a href="#relecture"><span class="j-num">5</span><span>Faire relire ton projet</span></a></li></ol>
-        <a class="btn big" href="#methodologie">Étape suivante : ta méthodologie&nbsp;→</a>
+        <ol class="journey-steps"><li class="done"><a href="#atelier"><span class="j-num">1</span><span>Ta problématique</span></a></li><li class="done"><a href="#ressources"><span class="j-num">2</span><span>Ton équation de recherche</span></a></li><li class="current"><a href="#methodologie"><span class="j-num">3</span><span>Ta méthodologie</span></a></li><li class=""><a href="#projet"><span class="j-num">4</span><span>Ton projet complet</span></a></li><li class=""><a href="#relecture"><span class="j-num">5</span><span>Faire relire ton projet</span></a></li></ol>
+        <a class="btn big" href="#projet">Étape suivante : ton projet complet&nbsp;→</a>
       </div>
     </div>
   </section>
@@ -1848,8 +1849,8 @@ nav a[href="#aide"],.journey-steps li:has(a[href="#relecture"]),a.btn[href="#rel
     <div class="wrap">
       <div class="journey">
         <span class="tag">Ton parcours</span>
-        <ol class="journey-steps"><li class="done"><a href="#atelier"><span class="j-num">1</span><span>Ta problématique</span></a></li><li class="done"><a href="#ressources"><span class="j-num">2</span><span>Ton équation de recherche</span></a></li><li class="current"><a href="#methodologie"><span class="j-num">3</span><span>Ta méthodologie</span></a></li><li class=""><a href="#projet"><span class="j-num">4</span><span>Ton projet complet</span></a></li><li class=""><a href="#relecture"><span class="j-num">5</span><span>Faire relire ton projet</span></a></li></ol>
-        <a class="btn big" href="#projet">Étape suivante : ton projet complet&nbsp;→</a>
+        <ol class="journey-steps"><li class="done"><a href="#atelier"><span class="j-num">1</span><span>Ta problématique</span></a></li><li class="current"><a href="#ressources"><span class="j-num">2</span><span>Ton équation de recherche</span></a></li><li class=""><a href="#methodologie"><span class="j-num">3</span><span>Ta méthodologie</span></a></li><li class=""><a href="#projet"><span class="j-num">4</span><span>Ton projet complet</span></a></li><li class=""><a href="#relecture"><span class="j-num">5</span><span>Faire relire ton projet</span></a></li></ol>
+        <a class="btn big" href="#methodologie">Étape suivante : ta méthodologie&nbsp;→</a>
       </div>
     </div>
   </section>
@@ -1872,7 +1873,7 @@ nav a[href="#aide"],.journey-steps li:has(a[href="#relecture"]),a.btn[href="#rel
   <div class="wrap">
     <p><strong>Survivre aux Sciences Humaines – Prof 2.0</strong> · La méthodologie scientifique, expliquée simplement, pour l'université et les études supérieures.</p>
     <p>Plus de 150 vidéos de méthodologie sur YouTube : <a href="https://www.youtube.com/@geoffreyprof30">@geoffreyprof30</a> · <a href="https://www.youtube.com/@geoffreyprof30?sub_confirmation=1">S'abonner</a></p>
-    <p>À lire aussi : <a href="guides/index.html">Les guides de méthodologie</a> · <a href="glossaire/index.html">Les 50 mots de la recherche</a> · <a href="#avis">Donner mon avis</a></p>
+    <p>À lire aussi : <a href="guides/index.html">Les guides de méthodologie</a> · <a href="glossaire/index.html">Les 51 mots de la recherche</a> · <a href="#avis">Donner mon avis</a></p>
     <p class="lic">© Geoffrey Da Costa. Contenu sous licence <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr">Creative Commons BY-NC 4.0</a> : tu peux le partager et l'adapter en citant l'auteur, sans usage commercial.</p>
   </div>
 </footer>
@@ -3430,7 +3431,7 @@ const STEPS = [
     explain:"Montre que ton sujet a des effets réels sur les personnes, en général et dans ton domaine.",
     ex:"Le sentiment d'imposture est lié au stress et à l'abandon des études (Auteur, année).",
     trap:"Dire « c'est important » sans le prouver avec des écrits.",
-    hint:"Appuie-toi sur au moins une source." },
+    hint:"Une source rendra ton argument solide. Pas encore de source ? Écris ton idée et ajoute « (source à trouver) » : tu la chercheras avec ton équation de recherche." },
   { id:"contexte", t:"Le contexte", q:"Chez qui, où et quand ce sujet se pose-t-il le plus ? Pourquoi là ?",
     explain:"Choisis un groupe ou un milieu précis. Décris-le en trois points : qui (âge, statut, situation), où (pays, région, type de milieu) et quand (période, moment de la vie). Explique ensuite pourquoi ce groupe mérite qu'on s'y intéresse.",
     ex:"Les étudiants de première génération (dont les parents n'ont pas fait d'études universitaires) semblent plus touchés.",
@@ -3440,7 +3441,7 @@ const STEPS = [
     explain:"Présente les concepts clés et les résultats des études. D'abord en général, puis pour ta population.",
     ex:"Les études mesurent surtout le phénomène par questionnaire. Elles montrent un lien avec l'estime de soi (Auteur, année).",
     trap:"Résumer les articles un par un. Regroupe-les par idée.",
-    hint:"Concepts + ce que disent les études." },
+    hint:"Concepts + ce que disent les études. Pas encore lu ? Écris ce que tu crois savoir et ajoute « (à vérifier) »." },
   { id:"lacune", t:"La lacune", q:"Qu'est-ce qu'on ne sait pas encore ?",
     explain:"C'est le cœur de la problématique. Montre ce qui reste inconnu, mal compris ou contradictoire.",
     ex:"On sait peu comment ces étudiants vivent ce sentiment au quotidien, de leur propre point de vue.",
@@ -3466,12 +3467,12 @@ const LAST = STEPS.length - 1;
 const MORE = {
   sujet:{ how:["Pars d'un constat : ce que tu observes ou ce qui t'intrigue.","Résume ton sujet en 2 ou 3 mots clés.","Vérifie que ce mot existe dans les écrits scientifiques."],
     starters:["Cette recherche porte sur…","Je m'intéresse à…"] },
-  importance:{ how:["Donne les effets de ton sujet sur les personnes ou les organisations.","Ajoute un chiffre ou un fait tiré d'une source sérieuse.","Montre le lien avec ton domaine d'études."],
-    starters:["Selon (Auteur, année), ce phénomène entraîne…","Dans notre domaine, ce phénomène est important parce que…"] },
+  importance:{ how:["Donne les effets de ton sujet sur les personnes ou les organisations.","Si tu en as une, ajoute un chiffre ou un fait tiré d'une source sérieuse.","Montre le lien avec ton domaine d'études."],
+    starters:["Ce phénomène est important parce qu'il entraîne…","Dans notre domaine, ce phénomène est important parce que…"] },
   contexte:{ how:["Nomme la population : âge, statut, milieu.","Précise le lieu ou le cadre (université, travail, région).","Explique pourquoi ce groupe est plus touché ou moins étudié."],
     starters:["Ce phénomène touche particulièrement…","Il est utile de l'étudier auprès de… parce que…"] },
-  connaissances:{ how:["Définis 1 ou 2 concepts clés, avec leurs auteurs.","Regroupe les études par résultat, pas par article.","Va du général à ta population."],
-    starters:["Le concept de… a été défini par (Auteur, année) comme…","Plusieurs études montrent que… (Auteur, année ; Auteur, année)."] },
+  connaissances:{ how:["Définis 1 ou 2 concepts clés (les auteurs viendront avec tes lectures).","Regroupe les études par résultat, pas par article.","Va du général à ta population."],
+    starters:["Pour étudier ce sujet, on utilise le concept de…, qui désigne…","Plusieurs études montrent que… (source à trouver)."] },
   lacune:{ how:["Repère ce que les études ne disent pas encore.","Note les résultats qui se contredisent.","Signale une population ou une méthode peu utilisée."],
     starters:["Toutefois, peu d'études se sont intéressées à…","Les résultats restent contradictoires au sujet de…"] },
   pertinence:{ how:["Retombée scientifique : ce que l'étude apprend aux chercheurs.","Retombée professionnelle : ce qu'elle change sur le terrain.","Reste réaliste : une étude, des pistes."],
@@ -3878,9 +3879,9 @@ document.getElementById("copyMail").addEventListener("click", ()=>{
 
 /* ===== Relier les parties en un vrai texte (liaisons inclusives) ===== */
 const LINKS = [
-  [ {id:"sujet"}, {t:"Ce sujet mérite une attention particulière."}, {id:"importance"}, {t:"Ce sujet ne touche toutefois pas tout le monde de la même façon."}, {id:"contexte"} ],
-  [ {t:"Pour mieux le comprendre, plusieurs chercheur·es se sont penché·es sur la question."}, {id:"connaissances"}, {t:"Malgré ces travaux, une zone d'ombre demeure."}, {id:"lacune"} ],
-  [ {t:"Éclairer cette zone d'ombre serait utile, tant pour la communauté scientifique que pour les intervenant·es sur le terrain."}, {id:"pertinence"}, {t:"C'est là que ce projet apporte un regard nouveau."}, {id:"contribution"}, {t:"Dès lors, une question se pose :"}, {id:"question"} ],
+  [ {id:"sujet"}, {id:"importance"}, {id:"contexte"} ],
+  [ {id:"connaissances"}, {id:"lacune"} ],
+  [ {id:"pertinence"}, {id:"contribution"}, {t:"D'où la question de recherche suivante :"}, {id:"question"} ],
   [ {t:"Pour y répondre, ce projet poursuit les objectifs suivants."}, {id:"objectifs"} ]
 ];
 function piece(x){ return x.id ? (data[x.id]||"").trim().replace(/\s+/g," ") : x.t; }
@@ -3905,7 +3906,7 @@ function renderDraft(){
   if(!ps.length){ box.innerHTML = `<p>Écris au moins une étape, puis relie tes parties.</p>`; return; }
   const missing = STEPS.filter(st => !(data[st.id]||"").trim()).length;
   box.innerHTML = `<span class="tag">Ton texte</span><h3>Ta problématique, d'un seul tenant</h3>
-    <p class="draft-intro">En <b>gras</b> : tes parties. Le reste : des phrases de liaison pour que le texte se lise d'un trait. Relis-le et adapte les liaisons à ton sujet.${missing ? ` Il te reste ${missing} étape${missing>1?"s":""} à écrire.` : ""}</p>
+    <p class="draft-intro">En <b>gras</b> : tes parties, telles que tu les as écrites. Le site n'ajoute que deux courtes transitions, qui n'affirment rien à ta place. À toi d'écrire tes propres liaisons entre les parties.${missing ? ` Il te reste ${missing} étape${missing>1?"s":""} à écrire.` : ""}</p>
     <div class="draft-text">${ps.map(par => `<p>${par.map(x => x.id ? `<b>${esc(piece(x))}</b>` : esc(x.t)).join(" ")}</p>`).join("")}</div>
     <div class="actions"><button class="btn warm" type="button" id="copyDraft">Copier ce texte</button><span class="status" id="draftStatus" role="status"></span></div>
     ${summaryHTML()}`;
@@ -3938,7 +3939,7 @@ const PLANS = {
 "Sociologie": { sujet:"Le travail étudiant et la persévérance des étudiants à faible revenu", concepts:[
   C("Travail étudiant", ["emploi étudiant","travail à temps partiel"], ["student employment","part-time work"]),
   C("Persévérance", ["persévérance","abandon des études","décrochage"], ["persistence","retention","dropout"]),
-  C("Faible revenu", ["faible revenu","origine sociale","classe sociale"], ["low income","social class","first-generation student*"]) ]},
+  C("Étudiants à faible revenu", ["faible revenu","origine sociale","classe sociale"], ["low income","social class","first-generation student*"]) ]},
 "Démographie": { sujet:"Le coût du logement et l'âge au premier enfant", concepts:[
   C("Maternité", ["premier enfant","fécondité","maternité"], ["first birth","fertility","motherhood"]),
   C("Âge", ["âge","report*"], ["age","postpone*","delay*"]),
@@ -4025,11 +4026,11 @@ const PLANS = {
   C("Fouilles", ["fouille*","terrain"], ["excavation*","fieldwork"]) ]},
 "Linguistique": { sujet:"L'alternance entre le français et l'anglais chez les étudiants montréalais", concepts:[
   C("Alternance codique", ["alternance codique","mélange des langues"], ["code-switching","language mixing"]),
-  C("Bilinguisme", ["bilingu*"], ["bilingual*"]),
+  C("Personnes bilingues", ["bilingu*"], ["bilingual*"]),
   C("Montréal", ["Montréal","Québec"], ["Montreal","Quebec"]) ]},
 "Littérature": { sujet:"Les émotions de lecture sur BookTok", concepts:[
   C("BookTok", ["BookTok","TikTok"], ["BookTok","TikTok"]),
-  C("Lecture", ["lecture","lectrice*","communauté de lecteurs"], ["reading","reader*","reading communit*"]),
+  C("Jeunes lecteurs", ["lecture","lectrice*","communauté de lecteurs"], ["reading","reader*","reading communit*"]),
   C("Émotions", ["émotion*","affect*"], ["emotion*","affect*"]) ]},
 "Philosophie et éthique": { sujet:"Un usage juste de l'IA dans l'apprentissage", concepts:[
   C("Éthique", ["éthique","intégrité"], ["ethic*","integrity"]),
@@ -4336,14 +4337,15 @@ function slotExample(i){
   const d = exDisc === "Ma discipline n'est pas là" ? "général" : "en " + exDisc.toLowerCase();
   return `<p class="slot-ex"><span class="ex-n">Exemple ${d} : <b>${esc(c.n)}</b></span><span class="ex-fr">→ ${esc(list(c.fr))}</span><span class="ex-en">→ ${esc(list(c.en))}</span></p>`;
 }
+const QW_STOP = /^(le|la|les|l['’]|un|une|des|du|de|d['’]|à|au|aux|en|et|ou|chez|dans|sur|pour|par|avec|sans|entre|vers|leur|leurs|son|sa|ses|ce|cette|ces|qui|que|qu['’]|quoi|quel|quelle|quels|quelles|comment|pourquoi|est-ce|est|sont|il|elle|ils|elles|se|s['’]|ne|pas|plus|moins|t-il|t-elle|a|ont|y|lors|afin|dont|où|quand)$/i;
 function qWords(){
   const q = (data.question || "").trim(); if(!q) return "";
   const words = q.replace(/[?!.,;:«»"()]/g, " ").split(/\s+/).filter(Boolean);
   return `<div class="qwords"><p class="qw-help">1. Choisis où ranger le mot : ${SLOTS.map((sl, i) => `<button type="button" class="topic qw-target" data-qtarget="${i}" aria-pressed="${pTarget === i}">${sl.t.replace(/^(Ton |Ta |Tes )/, "")}</button>`).join(" ")}</p>
     ${(q.match(/\b(how|what|why|does|do|the|of|and|is|are|their|students?)\b/gi) || []).length >= 2 ? `<p class="qw-tip">Ta question semble écrite en anglais. Tu peux la garder : à l'étape suivante, tu écriras toi-même tes mots clés en français.</p>` : ""}
-    <p class="qw-help">2. Touche les mots de ta question :</p>
+    <p class="qw-help">2. Touche les mots importants de ta question (les petits mots s'ajoutent tout seuls) :</p>
     <p class="qw-tip">Le résultat ne sonne pas juste ? Corrige ton concept directement dans sa case, plus bas. C'est toi qui décides des mots. <button type="button" class="link-btn" data-qclear>Effacer ce concept et recommencer</button></p>
-    <div class="qw-list">${words.map((w, wi) => `<button type="button" class="qw" data-qi="${wi}" data-qfull="${esc(w)}" data-qword="${esc(w.replace(/^(l|d|qu|j|s|n|m|t|c|jusqu|lorsqu|puisqu)['’]/i, ""))}">${esc(w)}</button>`).join("")}</div></div>`;
+    <div class="qw-list">${words.map((w, wi) => (QW_STOP.test(w) || /-(t-)?(il|elle|ils|elles|on)$/i.test(w)) ? `<span class="qw-small" data-qi="${wi}" data-qfull="${esc(w)}">${esc(w)}</span>` : `<button type="button" class="qw" data-qi="${wi}" data-qfull="${esc(w)}" data-qword="${esc(w.replace(/^(l|d|qu|j|s|n|m|t|c|jusqu|lorsqu|puisqu)['’]/i, ""))}">${esc(w)}</button>`).join("")}</div></div>`;
 }
 function renderPBases(){
   const box = document.getElementById("pBases"); if(!box) return;
@@ -5135,7 +5137,7 @@ function renderTree(){
   const q = (data.question||"").trim();
   const sub = needSub() ? SUB[treeKey()] : null;
   const total = needSub() || !(tree.appr && tree.src) ? 5 : 4;
-  const doneCount = [0,1,2,3,4].filter(i => stepState(i) === "done").length;
+  const doneCount = Math.min(total, [0,1,2,3,4].filter(i => stepState(i) === "done" || (i === 4 && furthest() === 4 && toolsChosen())).length);
   let step = "", extra = "";
   const head = (i, h) => `<span class="tree-num">Étape ${i === 4 && total === 4 ? 4 : i + 1} sur ${total}</span><h2>${h}</h2>`;
   if(tree.step === 0){
@@ -5311,7 +5313,7 @@ const GLOSSAIRE = [
   { g:"met", m:"Population", d:"Tout le groupe que tu étudies.", e:"Toutes les étudiantes de première année au Québec.", go:"comprendre" },
   { g:"pb", m:"Problématique", v:"AFpIKWivj3Q", d:"Le texte qui montre pourquoi ta recherche est nécessaire. Il part de ce que l'on sait, montre ce que l'on ne sait pas encore, puis pose ta question de recherche.", e:"En une à trois pages : le contexte de l'anxiété d'examen, ce que disent les études, ce qui manque, puis ta question.", go:"atelier" },
   { g:"pb", m:"Question de recherche", d:"La question précise à laquelle ta recherche va répondre. Elle doit être claire, faisable et ouverte.", e:"« Comment les étudiantes de première génération vivent-elles le sentiment d'imposture ? »", go:"atelier" },
-  { g:"pb", m:"Recension des écrits", v:"Y0HCHXoOsrc", d:"La synthèse des recherches déjà publiées sur ton sujet. En France, on parle souvent d'« état de l'art » ; ailleurs, de « revue de littérature ».", e:"Résumer et comparer les 20 études principales sur l'anxiété d'examen.", go:"ressources" },
+  { g:"pb", m:"Recension des écrits", al:"revue de la littérature revue de littérature revue des écrits état de l'art", v:"Y0HCHXoOsrc", d:"La synthèse des recherches déjà publiées sur ton sujet. En France, on parle souvent d'« état de l'art » ; ailleurs, de « revue de littérature ».", e:"Résumer et comparer les 20 études principales sur l'anxiété d'examen.", go:"ressources" },
   { g:"met", m:"Recherche qualitative", v:"0LnNryNEZd8", d:"Une recherche qui cherche à comprendre en profondeur un vécu, un sens, des raisons. Les données sont des mots, des récits, des images.", e:"Comprendre comment des mères étudiantes concilient études et famille.", go:"comprendre" },
   { g:"met", m:"Recherche quantitative", v:"0LnNryNEZd8", d:"Une recherche qui mesure un phénomène, le compare ou teste un lien. Les données sont des chiffres.", e:"Mesurer le lien entre les heures de travail et les résultats scolaires.", go:"comprendre" },
   { g:"met", m:"Représentativité", d:"Un échantillon est représentatif quand il ressemble à la population. C'est ce qui permet de généraliser en quantitatif.", e:"Si ta population compte 60 % de femmes, ton échantillon aussi, à peu près.", go:"comprendre" },
@@ -5323,6 +5325,7 @@ const GLOSSAIRE = [
   { g:"an", m:"Transcription", d:"Mettre par écrit, mot à mot, une entrevue enregistrée. C'est la première étape de l'analyse qualitative.", e:"Une heure d'entrevue donne souvent 15 à 20 pages de texte.", go:null },
   { g:"doc", m:"Troncature", d:"Le symbole * placé à la fin d'un mot pour trouver toutes ses variantes.", e:"étudiant* trouve étudiant, étudiante, étudiants, étudiantes.", go:"ressources" },
   { g:"met", m:"Variable", v:"AzS48bBMbAE", d:"Une caractéristique que tu mesures et qui peut changer d'une personne à l'autre.", e:"L'âge, le niveau de stress, le nombre d'heures de travail.", go:"comprendre" },
+  { g:"pb", m:"Paradigme", v:"00alq36jhjk", d:"Une grande façon de faire de la recherche, partagée par une communauté de chercheur·es. Elle dit ce qu'est une bonne question, une bonne méthode et une preuve valable.", e:"Le paradigme interprétatif privilégie les entrevues pour comprendre le sens que les personnes donnent à leur vécu.", go:null },
   { g:"pb", m:"Épistémologie", v:"00alq36jhjk", d:"La réflexion sur la façon dont on produit des connaissances. Elle décrit ta posture de chercheuse ou de chercheur : ta façon de voir la réalité et la science.", e:"Une posture interprétative cherche à comprendre le sens que les personnes donnent à leur vécu.", go:null },
   { g:"met", m:"Opérationnaliser un concept", v:"o-MYUBZ1PTw", d:"Traduire un concept abstrait en éléments concrets que tu peux observer ou mesurer sur le terrain.", e:"Le « stress » devient : troubles du sommeil, heures d'étude, score sur une échelle de stress.", go:null },
   { g:"met", m:"Récit de vie", v:"VV_M4vS92l8", d:"Une méthode où une personne raconte son parcours sur une longue période. On parle aussi d'entretien narratif ou d'approche biographique.", e:"Le parcours scolaire d'une étudiante de première génération, raconté en deux rencontres.", go:"outils" },
@@ -5337,7 +5340,7 @@ function glNorm(t){ return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u0
 function renderGlossaire(){
   const list = document.getElementById("glList"); if(!list) return;
   const q = glNorm(document.getElementById("glSearch").value.trim());
-  const items = GLOSSAIRE.filter(x => (glTheme === "tous" || x.g === glTheme) && (!q || glNorm(x.m + " " + x.d).includes(q)));
+  const items = GLOSSAIRE.filter(x => (glTheme === "tous" || x.g === glTheme) && (!q || glNorm(x.m + " " + (x.al||"") + " " + x.d).includes(q)));
   list.innerHTML = items.map(x => `
     <article class="gl-card">
       <span class="gl-theme">${GL_THEME[x.g]}</span>

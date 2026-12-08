@@ -61,6 +61,7 @@
 - [Transcription](https://geoffreyprof.github.io/problematique/glossaire/transcription.html): Mettre par écrit, mot à mot, une entrevue enregistrée. C'est la première étape de l'analyse qualitative.
 - [Troncature](https://geoffreyprof.github.io/problematique/glossaire/troncature.html): Le symbole * placé à la fin d'un mot pour trouver toutes ses variantes.
 - [Variable](https://geoffreyprof.github.io/problematique/glossaire/variable.html): Une caractéristique que tu mesures et qui peut changer d'une personne à l'autre.
+- [Paradigme](https://geoffreyprof.github.io/problematique/glossaire/paradigme.html): Une grande façon de faire de la recherche, partagée par une communauté de chercheur·es. Elle dit ce qu'est une bonne question, une bonne méthode et une preuve valable.
 - [Épistémologie](https://geoffreyprof.github.io/problematique/glossaire/epistemologie.html): La réflexion sur la façon dont on produit des connaissances. Elle décrit ta posture de chercheuse ou de chercheur : ta façon de voir la réalité et la science.
 - [Opérationnaliser un concept](https://geoffreyprof.github.io/problematique/glossaire/operationnaliser-un-concept.html): Traduire un concept abstrait en éléments concrets que tu peux observer ou mesurer sur le terrain.
 - [Récit de vie](https://geoffreyprof.github.io/problematique/glossaire/recit-de-vie.html): Une méthode où une personne raconte son parcours sur une longue période. On parle aussi d'entretien narratif ou d'approche biographique.
