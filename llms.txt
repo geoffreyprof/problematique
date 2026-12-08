@@ -67,6 +67,10 @@
 - [Analyse de discours](https://geoffreyprof.github.io/problematique/glossaire/analyse-de-discours.html): L'étude de la façon dont un texte ou une parole construit du sens : les mots choisis, les tournures, ce qui est dit et ce qui est tu.
 - [Sémiologie](https://geoffreyprof.github.io/problematique/glossaire/semiologie.html): L'étude des signes et de leur sens : images, couleurs, symboles, mots.
 
+## Licence
+
+Contenu sous licence Creative Commons BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/) : réutilisation permise en citant Geoffrey Da Costa, sans usage commercial.
+
 ## Optional
 
 - [Chaîne YouTube Prof 2.0](https://www.youtube.com/@geoffreyprof30): plus de 150 vidéos de méthodologie.
