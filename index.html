@@ -1219,6 +1219,7 @@ main .profile{background:var(--surface)!important;border-color:#E2D5C3!important
 footer .lic{font-size:.9rem}
 /* Aide personnalisée cachée pour l'instant */
 nav a[href="#aide"],.journey-steps li:has(a[href="#relecture"]),a.btn[href="#relecture"]{display:none!important}
+.disc-note{font-size:.95rem;margin:2px 0 10px;line-height:1.5}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1257,6 +1258,7 @@ nav a[href="#aide"],.journey-steps li:has(a[href="#relecture"]),a.btn[href="#rel
         </div>
         <div class="picker">
           <span class="level-label">Clique sur ta discipline</span>
+          <p class="disc-note">Voici seulement <strong>quelques exemples</strong>. Le site compte <strong><span class="disc-total">51</span> disciplines</strong> : tape son nom ou ouvre la liste complète juste en dessous. Elle n'y est pas ? Choisis « Ma discipline n'est pas là », tout fonctionne quand même.</p>
           <div class="quick" data-quick="disc" role="group" aria-label="Disciplines les plus choisies"></div>
           <div class="finder">
             <label class="finder-label" for="find">Ou tape son nom</label>
@@ -1668,6 +1670,7 @@ nav a[href="#aide"],.journey-steps li:has(a[href="#relecture"]),a.btn[href="#rel
         </div>
         <div class="picker">
           <span class="level-label">Clique sur ta discipline</span>
+          <p class="disc-note">Voici seulement <strong>quelques exemples</strong>. Le site compte <strong><span class="disc-total">51</span> disciplines</strong> : tape son nom ou ouvre la liste complète juste en dessous. Elle n'y est pas ? Choisis « Ma discipline n'est pas là », tout fonctionne quand même.</p>
           <div class="quick" data-quick="disc2" role="group" aria-label="Disciplines les plus choisies"></div>
           <div class="finder">
             <label class="finder-label" for="find2">Ou tape son nom</label>
@@ -5569,4 +5572,5 @@ route();
   $("avisCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(text());$("avisNote").textContent="Ton avis est copié. Colle-le dans un courriel à geoffreydacosta41@gmail.com.";}catch(e){$("avisNote").textContent="La copie n'a pas marché. Sélectionne ton texte et envoie-le à geoffreydacosta41@gmail.com.";}});
 })();
 </script>
+<script>(function(){const d=document.getElementById("disc");if(!d)return;const n=[...d.options].filter(o=>o.value&&!/pas là/.test(o.value)).length;document.querySelectorAll(".disc-total").forEach(e=>e.textContent=n);})();</script>
 </body></html>
