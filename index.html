@@ -1221,6 +1221,10 @@ footer .lic{font-size:.9rem}
 nav a[href="#aide"],.journey-steps li:has(a[href="#relecture"]),a.btn[href="#relecture"]{display:none!important}
 .disc-note{font-size:.95rem;margin:2px 0 10px;line-height:1.5}
 .qw-small{font-size:16px;padding:6px 2px;color:var(--muted)}
+.choice-note{font-size:.95rem;margin:2px 0 10px;padding:10px 12px;border-radius:14px;background:#FFF4D6;border:1px solid #E7C97A}
+.trail li.current.done .dot{background:var(--teal-deep);color:#fff}
+#plan .slot input,#plan .slot textarea,#plan [id^="cn-"]{min-width:0;width:100%}
+#concepts{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))!important;max-width:none!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1259,6 +1263,7 @@ nav a[href="#aide"],.journey-steps li:has(a[href="#relecture"]),a.btn[href="#rel
         </div>
         <div class="picker">
           <span class="level-label">Clique sur ta discipline</span>
+          <p class="choice-note"><b>Rien n'est encore choisi.</b> En attendant ton choix, les exemples viennent de la psychologie, au baccalauréat. Choisis ton niveau et ta discipline pour avoir des exemples adaptés.</p>
           <p class="disc-note">Voici seulement <strong>quelques exemples</strong>. Le site compte <strong><span class="disc-total">51</span> disciplines</strong> : tape son nom ou ouvre la liste complète juste en dessous. Elle n'y est pas ? Choisis « Ma discipline n'est pas là », tout fonctionne quand même.</p>
           <div class="quick" data-quick="disc" role="group" aria-label="Disciplines les plus choisies"></div>
           <div class="finder">
@@ -1652,7 +1657,7 @@ nav a[href="#aide"],.journey-steps li:has(a[href="#relecture"]),a.btn[href="#rel
   <div class="wrap res-hero">
     <div class="intro-card">
       <h1 class="intro-text">Trouver tes sources, <em>sans te perdre.</em></h1>
-      <p class="intro-text">Chercher des articles scientifiques fait souvent peur, surtout au début des études supérieures. Avec un plan de concepts, tu sais exactement quoi taper. On le construit ensemble, en 5 étapes.</p>
+      <p class="intro-text">Chercher des articles scientifiques fait souvent peur, surtout au début des études supérieures. Avec un plan de concepts, tu sais exactement quoi taper. On le construit ensemble, en 4 étapes.</p>
       <h2 class="intro-text intro-sub">Ton plan de concepts</h2>
       <p class="intro-text">Remplis les cases. Ton équation de recherche se construit toute seule, en bas.</p>
     </div>
@@ -1671,6 +1676,7 @@ nav a[href="#aide"],.journey-steps li:has(a[href="#relecture"]),a.btn[href="#rel
         </div>
         <div class="picker">
           <span class="level-label">Clique sur ta discipline</span>
+          <p class="choice-note"><b>Rien n'est encore choisi.</b> En attendant ton choix, les exemples viennent de la psychologie, au baccalauréat. Choisis ton niveau et ta discipline pour avoir des exemples adaptés.</p>
           <p class="disc-note">Voici seulement <strong>quelques exemples</strong>. Le site compte <strong><span class="disc-total">51</span> disciplines</strong> : tape son nom ou ouvre la liste complète juste en dessous. Elle n'y est pas ? Choisis « Ma discipline n'est pas là », tout fonctionne quand même.</p>
           <div class="quick" data-quick="disc2" role="group" aria-label="Disciplines les plus choisies"></div>
           <div class="finder">
@@ -3418,6 +3424,9 @@ let level = "bac";
 try { const lv = localStorage.getItem("prof20-niveau-v1"); if(LEVELS[lv]) level = lv; } catch(e){}
 const EXKEY = "prof20-exemple-v1";
 let exDisc = "Psychologie", exIdx = 0;
+const CHOIX_KEY = "prof20-choix-v1";
+let CH = {}; try { CH = JSON.parse(localStorage.getItem(CHOIX_KEY) || "{}") || {}; } catch(e){}
+function chSet(k){ CH[k] = true; try { localStorage.setItem(CHOIX_KEY, JSON.stringify(CH)); } catch(e){} document.querySelectorAll(".choice-note").forEach(n => n.hidden = !!(CH.lv && CH.d)); }
 try { const sv = JSON.parse(localStorage.getItem(EXKEY) || "null"); if(sv && EXEMPLES[sv.d] && EXEMPLES[sv.d][sv.i]){ exDisc = sv.d; exIdx = sv.i; } } catch(e){}
 function getEx(i){ return EXEMPLES[exDisc][exIdx].s[i]; }
 
@@ -3585,7 +3594,8 @@ document.getElementById("nextBtn").addEventListener("click", ()=> {
   const doneNow = !!(data[STEPS[cur].id]||"").trim();
   const total = STEPS.filter(s => (data[s.id]||"").trim()).length;
   const cheer = document.getElementById("cheer");
-  if(doneNow && total < 8) cheer.textContent = `Étape ${cur+1} écrite. Tu avances bien, continue !`;
+  if(doneNow && total === 8) cheer.textContent = "Tes 8 étapes sont écrites. Bravo !";
+  else if(doneNow) cheer.textContent = `Bravo, l'étape ${cur+1} est écrite. Voici l'étape ${Math.min(cur+2, 8)}.`;
   else if(!doneNow) cheer.textContent = "";
   if(cur === LAST){ const d = document.getElementById("draft"); d.hidden = false; renderDraft(); d.scrollIntoView({block:"start"}); return; }
   show(cur+1); fields.children[cur].querySelector("textarea").focus();
@@ -3613,10 +3623,10 @@ function applyLevel(){
   Object.entries(LEVELS).forEach(([k,v])=>{
     const b = document.createElement("button");
     b.type = "button"; b.className = "lv"; b.setAttribute("role","radio");
-    b.setAttribute("aria-checked", k === level ? "true" : "false");
+    b.setAttribute("aria-checked", (k === level && CH.lv) ? "true" : "false");
     const n = Object.keys(LEVELS).indexOf(k) + 1;
     b.innerHTML = `<span class="lv-text"><span class="lv-title">${v}</span><span class="lv-sub">${CYCLES[k]}</span></span>`;
-    b.addEventListener("click", ()=>{ level = k; applyLevel(); });
+    b.addEventListener("click", ()=>{ level = k; chSet("lv"); applyLevel(); });
     box.appendChild(b);
   });
   });
@@ -3645,10 +3655,10 @@ function render(){
     <ol class="trail">`;
   STEPS.forEach((st,i)=>{
     const v = (data[st.id]||"").trim();
-    const state = i === cur ? "current" : (v ? "done" : "todo");
-    html += `<li class="${state}${i===LAST?" last":""}"><button type="button" data-step="${i}">
+    const state = (i === cur ? "current" : "") + (v ? " done" : (i === cur ? "" : "todo"));
+    html += `<li class="${state.trim()}${i===LAST?" last":""}"><button type="button" data-step="${i}">
       <span class="dot">${v ? "✓" : i+1}</span>
-      <span class="trail-body"><span class="trail-title">${st.t}${i===cur ? " · en cours" : ""}</span>
+      <span class="trail-body"><span class="trail-title">${st.t}${i===cur ? (v ? " · écrite" : " · en cours") : ""}</span>
       <span class="trail-role">${v ? "Tu as " + ROLE[st.id].replace(/^tu as /, "") : AIM[st.id]}</span>
       <span class="trail-text">${v ? esc(v) : (i===cur ? "Tu écris cette partie maintenant." : "À écrire")}</span></span>
     </button></li>`;
@@ -3746,7 +3756,7 @@ const SYN = {
 Object.assign(SYN, {"Sciences infirmières": "infirmière infirmier soins infirmiers nursing santé", "Ergothérapie": "ergo ergothérapeute réadaptation santé", "Nutrition": "diététique alimentation nutritionniste santé", "Santé publique": "épidémiologie prévention promotion de la santé santé"});
 const norm2 = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ");
 const ALL_DISC = Object.values(GROUPES).flat().filter(d => EXEMPLES[d]);
-function chooseDisc(d){ exDisc = d; exIdx = 0; applyExample(); }
+function chooseDisc(d){ chSet("d"); exDisc = d; exIdx = 0; applyExample(); }
 document.querySelectorAll("[data-other]").forEach(b => b.addEventListener("click", ()=> chooseDisc("Ma discipline n'est pas là")));
 function renderMissing(){ document.querySelectorAll(".missing-note").forEach(n => n.hidden = exDisc !== "Ma discipline n'est pas là"); }
 function renderQuick(){
@@ -3754,7 +3764,7 @@ function renderQuick(){
     box.innerHTML = "";
     QUICK.filter(d => EXEMPLES[d]).forEach(d=>{
       const b = document.createElement("button"); b.type = "button"; b.className = "topic quick-btn";
-      b.setAttribute("aria-pressed", d === exDisc ? "true" : "false"); b.textContent = d;
+      b.setAttribute("aria-pressed", (d === exDisc && CH.d) ? "true" : "false"); b.textContent = d;
       b.addEventListener("click", ()=> chooseDisc(d)); box.appendChild(b);
     });
   });
@@ -3786,7 +3796,7 @@ Object.entries(GROUPES).forEach(([g, list])=>{
   list.forEach(d=>{ if(!EXEMPLES[d]) return; const o = document.createElement("option"); o.value = o.textContent = d; og.appendChild(o); });
   discSel.appendChild(og);
 });
-discSel.addEventListener("change", ()=>{ exDisc = discSel.value; exIdx = 0; applyExample(); });
+discSel.addEventListener("change", ()=>{ if(!discSel.value) return; chSet("d"); exDisc = discSel.value; exIdx = 0; applyExample(); });
 
 function applyExample(){
   if(typeof renderQuick === "function") renderQuick();
@@ -3795,17 +3805,18 @@ function applyExample(){
   try { renderPBases(); } catch(e){} /* BASES peut ne pas être encore défini au premier chargement */
   if(window.renderResProfile) setTimeout(window.renderResProfile);
   try { localStorage.setItem(EXKEY, JSON.stringify({d:exDisc, i:exIdx})); } catch(e){}
-  discSel.value = exDisc;
+  if(!discSel.querySelector('option[value=""]')){ const o = new Option("— Choisis ta discipline —", ""); discSel.insertBefore(o, discSel.firstChild); }
+  discSel.value = CH.d ? exDisc : "";
   ["topics","topics2"].forEach(tid=>{
     const topics = document.getElementById(tid); if(!topics) return;
     topics.innerHTML = "";
     EXEMPLES[exDisc].forEach((e,k)=>{
       const b = document.createElement("button");
       b.type = "button"; b.className = "topic"; b.setAttribute("role","radio");
-      b.setAttribute("aria-checked", k === exIdx ? "true" : "false");
+      b.setAttribute("aria-checked", (k === exIdx && CH.t) ? "true" : "false");
       b.textContent = e.t;
       b.addEventListener("click", ()=>{
-        exIdx = k; applyExample();
+        chSet("t"); exIdx = k; applyExample();
         if(tid === "topics2" && typeof plan !== "undefined"){
           plan.sujet = e.t.replace(/\s*\((France)\)$/, ""); psave();
           document.getElementById("planSujet").value = plan.sujet;
@@ -3885,6 +3896,7 @@ const LINKS = [
   [ {t:"Pour y répondre, ce projet poursuit les objectifs suivants."}, {id:"objectifs"} ]
 ];
 function piece(x){ return x.id ? (data[x.id]||"").trim().replace(/\s+/g," ") : x.t; }
+function pieceIn(par, k){ const t = piece(par[k]); const prev = k > 0 && par[k-1].t; return (par[k].id && prev && /:\s*$/.test(prev)) ? t.charAt(0).toLowerCase() + t.slice(1) : t; }
 function linkedParas(){
   return LINKS.map(par => {
     const items = par.filter(x => x.t || piece(x));
@@ -3898,7 +3910,7 @@ function linkedParas(){
     return out.some(x=>x.id) ? out : null;
   }).filter(Boolean);
 }
-function draftParas(){ return linkedParas().map(par => ({ text: par.map(piece).join(" ") })); }
+function draftParas(){ return linkedParas().map(par => ({ text: par.map((x,k) => pieceIn(par,k)).join(" ") })); }
 function renderDraft(){
   const box = document.getElementById("draft");
   document.getElementById("assembleBtn").hidden = !box.hidden;
@@ -3907,7 +3919,7 @@ function renderDraft(){
   const missing = STEPS.filter(st => !(data[st.id]||"").trim()).length;
   box.innerHTML = `<span class="tag">Ton texte</span><h3>Ta problématique, d'un seul tenant</h3>
     <p class="draft-intro">En <b>gras</b> : tes parties, telles que tu les as écrites. Le site n'ajoute que deux courtes transitions, qui n'affirment rien à ta place. À toi d'écrire tes propres liaisons entre les parties.${missing ? ` Il te reste ${missing} étape${missing>1?"s":""} à écrire.` : ""}</p>
-    <div class="draft-text">${ps.map(par => `<p>${par.map(x => x.id ? `<b>${esc(piece(x))}</b>` : esc(x.t)).join(" ")}</p>`).join("")}</div>
+    <div class="draft-text">${ps.map(par => `<p>${par.map((x,k) => x.id ? `<b>${esc(pieceIn(par,k))}</b>` : esc(x.t)).join(" ")}</p>`).join("")}</div>
     <div class="actions"><button class="btn warm" type="button" id="copyDraft">Copier ce texte</button><span class="status" id="draftStatus" role="status"></span></div>
     ${summaryHTML()}`;
   document.getElementById("copyDraft").addEventListener("click", ()=>{
@@ -4201,7 +4213,7 @@ const SLOTS = [
   { k:"c", t:"Ton contexte", q:"Où, ou dans quelle situation. Ex. : l'université, le télétravail, Montréal.", ex:"Ex. : l'université" },
   { k:"a", t:"Autre concept", q:"Facultatif : une autre idée importante de ton sujet. Ex. : la réussite, l'identité.", ex:"Ex. : la réussite" }
 ];
-const PLAN_TYPES = {"Psychologie":"pco","Sociologie":"cpo","Démographie":"pac","Anthropologie et ethnologie":"pco","Études sur la famille":"cop","Économie":"poa","Gestion":"opa","Relations industrielles":"pca","Sciences de l'éducation":"poc","Orientation et counseling de carrière":"poc","Travail social":"opa","Droit":"cop","Criminologie":"poa","Science politique":"poa","Administration publique":"cop","Géographie":"pca","Urbanisme et aménagement":"cpa","Communication":"cap","Journalisme et médias":"cop","Sciences de l'information":"pco","Histoire":"oca","Histoire de l'art":"ocp","Archéologie":"poc","Linguistique":"poc","Littérature":"cop","Philosophie et éthique":"pca","Sciences des religions":"pao","Musicologie":"cpo","Études théâtrales":"cpa","Études cinématographiques":"cpo","Études anticoloniales":"pca","Études féministes et queer":"ocp","Études anti-impérialistes":"cop","Communication organisationnelle":"cap","Sémiologie":"acp","Sexologie":"poa","Psychoéducation":"poa","Études autochtones":"cpo","Kinésiologie et activité physique":"cpo","Études urbaines":"pco","Études environnementales":"poa","Relations internationales":"pca","Études québécoises":"pac","Études religieuses":"pca","Traduction":"poa","Muséologie":"cop","Études du jeu vidéo":"cop"};
+const PLAN_TYPES = {"Psychologie":"pco","Sociologie":"pao","Démographie":"pac","Anthropologie et ethnologie":"pco","Études sur la famille":"cop","Économie":"poa","Gestion":"opa","Relations industrielles":"pca","Sciences de l'éducation":"poc","Orientation et counseling de carrière":"poc","Travail social":"opa","Droit":"cop","Criminologie":"poa","Science politique":"poa","Administration publique":"cop","Géographie":"pca","Urbanisme et aménagement":"cpa","Communication":"cap","Journalisme et médias":"cop","Sciences de l'information":"pco","Histoire":"oca","Histoire de l'art":"ocp","Archéologie":"poc","Linguistique":"poc","Littérature":"cop","Philosophie et éthique":"pca","Sciences des religions":"pao","Musicologie":"cpo","Études théâtrales":"cpa","Études cinématographiques":"cpo","Études anticoloniales":"pca","Études féministes et queer":"ocp","Études anti-impérialistes":"cop","Communication organisationnelle":"cap","Sémiologie":"acp","Sexologie":"poa","Psychoéducation":"poa","Études autochtones":"cpo","Kinésiologie et activité physique":"cpo","Études urbaines":"pco","Études environnementales":"poa","Relations internationales":"pca","Études québécoises":"pac","Études religieuses":"pca","Traduction":"poa","Muséologie":"cop","Études du jeu vidéo":"cop"};
 const emptyC = () => ({n:"",fr:"",en:""});
 function toSlots(concepts, types){
   const out = [emptyC(),emptyC(),emptyC(),emptyC()];
@@ -4278,9 +4290,10 @@ document.getElementById("exYes").addEventListener("click", loadPlanExample);
 document.getElementById("exNo").addEventListener("click", ()=> document.getElementById("exConfirm").hidden = true);
 const disc2 = document.getElementById("disc2");
 disc2.innerHTML = document.getElementById("disc").innerHTML;
-disc2.addEventListener("change", ()=>{ exDisc = disc2.value; exIdx = 0; applyExample(); });
+disc2.addEventListener("change", ()=>{ if(!disc2.value) return; chSet("d"); exDisc = disc2.value; exIdx = 0; applyExample(); });
 window.renderResProfile = function(){
-  disc2.value = exDisc;
+  if(!disc2.querySelector('option[value=""]')){ const o = new Option("— Choisis ta discipline —", ""); disc2.insertBefore(o, disc2.firstChild); }
+  disc2.value = CH.d ? exDisc : "";
   document.getElementById("resLevelTip").textContent = RES_LEVEL[level];
   document.getElementById("resDiscName").textContent = exDisc.toLowerCase().startsWith("études") ? exDisc.charAt(0).toLowerCase() + exDisc.slice(1) : exDisc.toLowerCase();
   document.getElementById("resBases").innerHTML = (BASES[exDisc]||[]).map(b=>`<li>${b}</li>`).join("");
@@ -4328,7 +4341,7 @@ function pDone(i){
   if(i === 0) return C.some(c => (c.n||"").trim());
   if(i === 1) return C.some(c => (c.fr||"").trim());
   if(i === 2) return C.some(c => (c.en||"").trim());
-  return !!(equation("fr") || equation("en"));
+  return !!plan.seen4 && C.some(c => terms(c.fr).length || terms(c.en).length);
 }
 function slotExample(i){
   const ex = PLANS[exDisc] || PLANS["Psychologie"]; if(!ex) return "";
@@ -4344,6 +4357,7 @@ function qWords(){
   return `<div class="qwords"><p class="qw-help">1. Choisis où ranger le mot : ${SLOTS.map((sl, i) => `<button type="button" class="topic qw-target" data-qtarget="${i}" aria-pressed="${pTarget === i}">${sl.t.replace(/^(Ton |Ta |Tes )/, "")}</button>`).join(" ")}</p>
     ${(q.match(/\b(how|what|why|does|do|the|of|and|is|are|their|students?)\b/gi) || []).length >= 2 ? `<p class="qw-tip">Ta question semble écrite en anglais. Tu peux la garder : à l'étape suivante, tu écriras toi-même tes mots clés en français.</p>` : ""}
     <p class="qw-help">2. Touche les mots importants de ta question (les petits mots s'ajoutent tout seuls) :</p>
+    <p class="qw-tip">Un concept est une <b>idée</b>, pas une suite de mots. Si tu touches « travaillent », « heures » et « semaine », renomme ensuite ta case : <b>travail étudiant</b>.</p>
     <p class="qw-tip">Le résultat ne sonne pas juste ? Corrige ton concept directement dans sa case, plus bas. C'est toi qui décides des mots. <button type="button" class="link-btn" data-qclear>Effacer ce concept et recommencer</button></p>
     <div class="qw-list">${words.map((w, wi) => (QW_STOP.test(w) || /-(t-)?(il|elle|ils|elles|on)$/i.test(w)) ? `<span class="qw-small" data-qi="${wi}" data-qfull="${esc(w)}">${esc(w)}</span>` : `<button type="button" class="qw" data-qi="${wi}" data-qfull="${esc(w)}" data-qword="${esc(w.replace(/^(l|d|qu|j|s|n|m|t|c|jusqu|lorsqu|puisqu)['’]/i, ""))}">${esc(w)}</button>`).join("")}</div></div>`;
 }
@@ -4355,6 +4369,7 @@ function renderPBases(){
 function renderPStep(){
   const sec = document.getElementById("plan"); if(!sec) return;
   sec.dataset.pstep = pstep;
+  if(pstep === 3 && !plan.seen4){ plan.seen4 = true; psave(); }
   try { localStorage.setItem(PSKEY, pstep); } catch(e){}
   const st = PSTEPS[pstep];
   document.getElementById("pHead").innerHTML = `<div class="progress">${PSTEPS.map((s, i) => `<button type="button" class="${pDone(i) ? "done" : ""}${i === pstep ? " current" : ""}" data-pgo="${i}" aria-label="Aller à l'étape ${i + 1}"></button>`).join("")}</div>
@@ -4707,7 +4722,7 @@ function toolCard(t, rec){
       <div class="cases">
         <span class="cases-title">Exemples concrets</span>
         ${t.cas.map((c,k) => `<div class="case${k > 0 ? " more" : ""}"><span class="case-d">${c.d}</span><p class="case-q">${c.q}</p><p class="case-c"><b>Comment :</b> ${c.c}</p></div>`).join("")}
-        ${t.cas.length > 1 ? `<button type="button" class="more-btn" data-more>Voir ${t.cas.length-1} autres exemples</button>` : ""}
+        ${t.cas.length > 1 ? `<button type="button" class="more-btn" data-more>Voir ${t.cas.length-1} autre${t.cas.length-1>1?"s":""} exemple${t.cas.length-1>1?"s":""}</button>` : ""}
       </div>
       ${t.variantes ? `<details class="help variants">
         <summary>Les variantes (${t.variantes.length})</summary>
@@ -4728,7 +4743,7 @@ function renderTools(){
 document.addEventListener("click", e=>{
   const b = e.target.closest(".cases [data-more]"); if(!b) return;
   const box = b.closest(".cases"); const open = box.classList.toggle("open");
-  b.textContent = open ? "Voir moins d'exemples" : `Voir ${box.querySelectorAll(".case.more").length} autres exemples`;
+  b.textContent = open ? "Voir moins d'exemples" : (n => `Voir ${n} autre${n>1?"s":""} exemple${n>1?"s":""}`)(box.querySelectorAll(".case.more").length);
 });
 document.querySelectorAll(".tool-filter [data-f]").forEach(b => b.addEventListener("click", ()=>{ toolFilter = b.dataset.f; renderTools(); }));
 renderTools();
@@ -4896,7 +4911,7 @@ function methParas(){
     recit: `les données seront recueillies par des ${B(vPh("recit","récits de vie"))}${pop ? " auprès " + PD + ", afin de retracer leur parcours dans le temps" : ", afin de retracer le parcours des personnes dans le temps"}.`,
     groupe: `les données seront recueillies lors de ${B(vPh("groupe","groupes de discussion"))}${pop ? " réunissant " + P : ""}.`,
     observation: quantiObs ? `les données seront recueillies par ${B("observation à l'aide d'une grille")}, qui permettra de compter des comportements précis.` : `les données seront recueillies par ${B(vPh("observation","observation directe"))}${pop ? " " + PD : ""} dans leur milieu, consignée dans un journal de terrain.`,
-    corpus: `les données proviendront d'un ${B(vPh("corpus","corpus de documents"))}, constitué selon des critères précis : période, source et thème.`,
+    corpus: `les données proviendront d'un ${B(vPh("corpus","corpus de documents"))}.`,
     questionnaire: `les données seront recueillies au moyen d'un ${B(vPh("questionnaire","questionnaire"))}${pop ? " rempli par " + P : ""}.`,
     sondage: `les données seront recueillies par ${B("sondage")}, auprès d'un ${B(vPh("sondage","échantillon représentatif"))}${pop ? " " + PD : ""}.`,
     experimentation: `la recherche prendra la forme d'une ${B(vPh("experimentation","expérimentation"))} : un groupe recevra l'intervention, l'autre non, et la différence entre les deux sera mesurée.`,
@@ -4927,7 +4942,13 @@ function methParas(){
     s3.push(`Les données chiffrées feront l'objet ${objet(AN.questionnaire)}, et les données qualitatives ${objet(AN.entrevue)}.`);
   }
   else if(people && !ids.includes("sondage")) s3.unshift(quantiObs && ids.length === 1 && ids[0] === "observation" ? "Les situations observées seront choisies selon des critères précis." : tree.appr === "quanti" ? (ids.includes("experimentation") ? "Les participant·es seront recruté·es selon des critères d'inclusion précis." : "Les répondant·es seront recruté·es selon des critères d'inclusion précis.") : "Les participant·es seront choisi·es par échantillonnage intentionnel, selon des critères d'inclusion précis.");
-  return [p1 + p1b, p2, s3.join(" "), p4];
+  const ph = t => `[À compléter : ${t}]`;
+  const p3 = people
+    ? ph("qui sont tes participant·es (2 ou 3 critères d'inclusion), combien il y en aura, et comment tu les recruteras")
+    : ph("les critères qui guident le choix de tes documents (période, source, thème…) et combien tu en retiendras");
+  const p3b = ph("comment tu analyseras tes données. Piste selon ta méthode : " + an.join(" et "));
+  const p4b = people ? ph("l'éthique. Rappel : un projet avec des personnes doit être approuvé par un comité d'éthique de la recherche avant la collecte" + (minors ? ", et pour des mineur·es, il faut aussi l'accord des parents ou des tuteur·rices" : "")) : "";
+  return [p1 + p1b, p2, p3 + " " + p3b, p4b].filter(Boolean);
 }
 
 function recruitBox(ids){
@@ -5350,7 +5371,7 @@ function renderGlossaire(){
       ${x.v ? ytLink(x.v) : ""}
       ${x.go ? `<a class="gl-go" href="#${x.go}">Voir dans le site →</a>` : ""}
       <a class="gl-page" href="glossaire/${glSlug(x.m)}.html">La page de ce mot</a>
-    </article>`).join("") || `<p class="gl-none">Aucun mot trouvé. Essaie un autre mot, ou écris-moi depuis la page Aide personnalisée.</p>`;
+    </article>`).join("") || `<p class="gl-none">Aucun mot trouvé. Essaie un autre mot, ou propose-le-moi avec le formulaire <a href="#avis">Ton avis</a>.</p>`;
   document.getElementById("glCount").textContent = items.length + (items.length > 1 ? " mots" : " mot");
   document.querySelectorAll(".gl-filter [data-g]").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === glTheme ? "true" : "false"));
 }
@@ -5576,4 +5597,5 @@ route();
 })();
 </script>
 <script>(function(){const d=document.getElementById("disc");if(!d)return;const n=[...d.options].filter(o=>o.value&&!/pas là/.test(o.value)).length;document.querySelectorAll(".disc-total").forEach(e=>e.textContent=n);})();</script>
+<script>document.querySelectorAll(".choice-note").forEach(n => n.hidden = !!(CH.lv && CH.d));</script>
 </body></html>
