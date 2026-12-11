@@ -12,7 +12,7 @@
 
 - [C'est quoi, une problématique de recherche ?](https://geoffreyprof.github.io/problematique/guides/problematique.html): Définition simple de la problématique : à quoi elle sert, ce qu'elle est et n'est pas, et sa structure en entonnoir, du sujet à la question de recherche.
 - [C'est quoi, une équation de recherche ?](https://geoffreyprof.github.io/problematique/guides/equation-de-recherche.html): Comment combiner tes mots clés avec ET, OU, SAUF, les guillemets et la troncature pour trouver des articles scientifiques dans une base de données.
-- [Plagiat, IA, vol d'idées : écris en toute confiance](https://geoffreyprof.github.io/problematique/guides/ecrire-en-confiance.html): Le site ne rédige rien à ta place et ne collecte aucune donnée. Réponses aux peurs du plagiat, de l'IA et du vol d'idées.
+- [Plagiat, IA, vol d'idées : écris en toute confiance](https://geoffreyprof.github.io/problematique/guides/ecrire-en-confiance.html): Le site ne rédige rien à ta place et ne collecte aucune donnée personnelle. Réponses aux peurs du plagiat, de l'IA et du vol d'idées.
 - [Les livres de référence](https://geoffreyprof.github.io/problematique/guides/livres-de-reference.html): Trois manuels de méthodologie pour aller plus loin, disponibles à BAnQ.
 
 ## Glossaire de la méthodologie
