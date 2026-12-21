@@ -34,3 +34,19 @@ h3{font-size:1.35rem;margin:1.2em 0 .3em}
 .pg-dl dd{margin:2px 0 0}
 .pg-foot{border-top:1px solid var(--line);padding-top:16px;padding-bottom:32px;font-size:.95rem}
 @media (max-width:599px){.pg-fox{float:none;display:block;width:min(62%,260px);margin:0 0 -24px auto}}
+
+/* Barre du bas, comme sur la page d'accueil (téléphone) */
+.tabbar{display:none}
+@media (max-width:640px){
+  .pg-top nav{display:none}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:0;
+    padding:8px 2px calc(8px + env(safe-area-inset-bottom,0px));
+    background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--line)}
+  .tabbar a{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:6px 2px;border-radius:999px;text-decoration:none;color:var(--fg);font-weight:700;font-size:11.5px;
+    letter-spacing:-.2px;line-height:1.15;white-space:nowrap;min-height:48px}
+  .tabbar a.active,.tabbar a:active{background:#E2E0D3}
+  .tabbar .tb-ic{width:20px;height:20px;flex:none}
+}

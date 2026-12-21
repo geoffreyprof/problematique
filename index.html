@@ -1146,6 +1146,11 @@ body:has(#page-accueil:not([hidden])) nav.top a.active{background:#8F421E;color:
   .tabbar .tb-ic{width:20px;height:20px;flex:none}
   .tabbar a.active{background:var(--teal-soft);color:var(--fg)}
 }
+/* Barre du bas : les 6 boutons tiennent sur un téléphone, sans défiler */
+@media (max-width:640px){
+  nav.tabbar{gap:0!important;padding-left:2px!important;padding-right:2px!important}
+  nav.tabbar a{flex:1 1 auto!important;font-size:11.5px!important;padding:6px 2px!important;letter-spacing:-.2px}
+}
 /* Renard visible sur téléphone, au-dessus du titre */
 @media (max-width:899px){
   .fox-art{display:block;position:relative;z-index:0;width:min(62%,300px);height:auto;margin:4px 0 -36px auto;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 98%);mask-image:linear-gradient(to bottom,#000 70%,transparent 98%)}
