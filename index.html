@@ -1216,6 +1216,8 @@ main .profile{background:var(--surface)!important;border-color:#E2D5C3!important
 .avis textarea,.avis select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#FFFCF7;color:inherit}
 .avis-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .avis-note{font-size:.92rem;margin-top:10px}
+.avis-nudge{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-weight:600}
+.avis-nudge[hidden]{display:none}
 footer .lic{font-size:.9rem}
 /* Aide personnalisée cachée pour l'instant */
 nav a[href="#aide"],.journey-steps li:has(a[href="#relecture"]),a.btn[href="#relecture"]{display:none!important}
@@ -1318,6 +1320,7 @@ nav a[href="#aide"],.journey-steps li:has(a[href="#relecture"]),a.btn[href="#rel
           <p class="cheer" id="cheer" role="status"></p>
           <div class="sheet trail-sheet" id="preview" aria-live="polite"></div>
           <div class="sheet draft" id="draft" hidden aria-live="polite"></div>
+          <p class="avis-nudge" id="avisNudge" hidden>Ce guide t'a aidé ? Dis-le-moi en 2 minutes, c'est anonyme. <a class="btn warm" id="avisFormNudge" href="https://docs.google.com/forms/d/e/1FAIpQLSdoGC-3tjjsRrjFXttELA4gzCD8KveSku_QxvrCsmVt4gDKqA/viewform" target="_blank" rel="noopener">Donner mon avis&nbsp;→</a></p>
           <div class="actions">
             <button class="btn" id="assembleBtn" type="button">Relier mes parties en un seul texte</button>
             <button class="btn warm" id="copyBtn" type="button" hidden>Copier mon texte</button>
@@ -3594,7 +3597,7 @@ document.getElementById("nextBtn").addEventListener("click", ()=> {
   const doneNow = !!(data[STEPS[cur].id]||"").trim();
   const total = STEPS.filter(s => (data[s.id]||"").trim()).length;
   const cheer = document.getElementById("cheer");
-  if(doneNow && total === 8) cheer.textContent = "Tes 8 étapes sont écrites. Bravo !";
+  if(doneNow && total === 8){ cheer.textContent = "Tes 8 étapes sont écrites. Bravo !"; const nz=document.getElementById("avisNudge"); if(nz) nz.hidden=false; }
   else if(doneNow) cheer.textContent = `Bravo, l'étape ${cur+1} est écrite. Voici l'étape ${Math.min(cur+2, 8)}.`;
   else if(!doneNow) cheer.textContent = "";
   if(cur === LAST){ const d = document.getElementById("draft"); d.hidden = false; renderDraft(); d.scrollIntoView({block:"start"}); return; }
@@ -3933,6 +3936,7 @@ function renderDraft(){
 document.getElementById("assembleBtn").addEventListener("click", ()=>{
   const box = document.getElementById("draft");
   box.hidden = false; renderDraft();
+  const nz=document.getElementById("avisNudge"); if(nz) nz.hidden=false;
   box.scrollIntoView({block:"start"});
 });
 /* ===== Exemple complet repliable sur cellulaire ===== */
@@ -5609,7 +5613,8 @@ route();
     const t = e.target.closest("button, a"); if(!t) return;
     if(t.id === "assembleBtn") once("probleme-texte-relie");
     if(t.id === "nextBtn"){ setTimeout(()=>{ const c=document.getElementById("cheer"); if(c && /8 étapes sont écrites/.test(c.textContent)) once("probleme-8-etapes"); }, 50); }
-    if(t.id === "avisMail" || t.id === "avisForm") once("avis-ouvert");
+    if(t.id === "avisForm") once("avis-ouvert");
+    if(t.id === "avisFormNudge") once("avis-ouvert-apres-exercice");
     if(t.dataset && ("assemble" in t.dataset || "copyall" in t.dataset) && t.closest("#methodologie")) once("methodo-terminee");
     if(t.closest && t.closest("#page-ressources") && /copier|copy/i.test(t.textContent) ) once("equation-copiee");
   }, true);
