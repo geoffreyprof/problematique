@@ -1868,7 +1868,7 @@ nav a[href="#aide"],.journey-steps li:has(a[href="#relecture"]),a.btn[href="#rel
       <h2 id="avisTitle">Ton avis améliore le site</h2>
       <p>Dix questions courtes, deux minutes. Tes réponses m'aident à améliorer le guide et à choisir les sujets de mes prochaines vidéos. <strong>Elles sont anonymes</strong>, sauf si tu choisis de laisser ton courriel.</p>
       <div class="avis-actions">
-        <a class="btn big" href="https://docs.google.com/forms/d/e/1FAIpQLSdoGC-3tjjsRrjFXttELA4gzCD8KveSku_QxvrCsmVt4gDKqA/viewform" target="_blank" rel="noopener">Donne ton avis&nbsp;→</a>
+        <a class="btn big" id="avisForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdoGC-3tjjsRrjFXttELA4gzCD8KveSku_QxvrCsmVt4gDKqA/viewform" target="_blank" rel="noopener">Donne ton avis&nbsp;→</a>
       </div>
       <p class="avis-note">Le questionnaire s'ouvre dans un nouvel onglet (Google Forms). Tu peux aussi m'écrire à geoffreydacosta41<wbr>@gmail.com.</p>
     </div>
@@ -5609,7 +5609,7 @@ route();
     const t = e.target.closest("button, a"); if(!t) return;
     if(t.id === "assembleBtn") once("probleme-texte-relie");
     if(t.id === "nextBtn"){ setTimeout(()=>{ const c=document.getElementById("cheer"); if(c && /8 étapes sont écrites/.test(c.textContent)) once("probleme-8-etapes"); }, 50); }
-    if(t.id === "avisMail") once("avis-envoye");
+    if(t.id === "avisMail" || t.id === "avisForm") once("avis-ouvert");
     if(t.dataset && ("assemble" in t.dataset || "copyall" in t.dataset) && t.closest("#methodologie")) once("methodo-terminee");
     if(t.closest && t.closest("#page-ressources") && /copier|copy/i.test(t.textContent) ) once("equation-copiee");
   }, true);
