@@ -14,6 +14,7 @@
 - [C'est quoi, une équation de recherche ?](https://geoffreyprof.github.io/problematique/guides/equation-de-recherche.html): Comment combiner tes mots clés avec ET, OU, SAUF, les guillemets et la troncature pour trouver des articles scientifiques dans une base de données.
 - [Plagiat, IA, vol d'idées : écris en toute confiance](https://geoffreyprof.github.io/problematique/guides/ecrire-en-confiance.html): Le site ne rédige rien à ta place et ne collecte aucune donnée personnelle. Réponses aux peurs du plagiat, de l'IA et du vol d'idées.
 - [Les livres de référence](https://geoffreyprof.github.io/problematique/guides/livres-de-reference.html): Trois manuels de méthodologie pour aller plus loin, disponibles à BAnQ.
+- [Cahier de recherche : le silence des pères](https://geoffreyprof.github.io/problematique/cahier-de-recherche.html): Une vraie recherche en sciences humaines suivie en direct, étape par étape, avec ses doutes et ses changements.
 
 ## Glossaire de la méthodologie
 
