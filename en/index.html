@@ -3757,6 +3757,9 @@ Object.assign(EXEMPLES, {"Nursing": [{"t": "Mandatory overtime", "s": ["This res
 GROUPES["Health"] = ["Nursing", "Occupational therapy", "Nutrition", "Public health"];
 GROUPES["Other"] = ["My discipline isn't listed"];
 /* ===== Trouver sa discipline : tri, synonymes, boutons rapides ===== */
+/* Une seule discipline sur la religion (choix de Geoffrey, 22 déc. 2026) */
+EXEMPLES["Religious studies"] = EXEMPLES["Religious studies"].concat(EXEMPLES["Study of religion"] || []);
+Object.values(GROUPES).forEach(list => { const i = list.indexOf("Study of religion"); if (i >= 0) list.splice(i, 1); });
 Object.values(GROUPES).forEach(list => list.sort((a,b) => a.localeCompare(b, "en")));
 const QUICK = ["Psychology","Sociology","Education","Social work","Communication","Criminology"];
 const SYN = {

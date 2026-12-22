@@ -3757,6 +3757,9 @@ Object.assign(EXEMPLES, {"Pflegewissenschaft": [{"t": "Verpflichtende Überstund
 GROUPES["Gesundheit"] = ["Pflegewissenschaft", "Ergotherapie", "Ernährungswissenschaft", "Public Health (Gesundheitswissenschaften)"];
 GROUPES["Sonstiges"] = ["Mein Fach ist nicht dabei"];
 /* ===== Trouver sa discipline : tri, synonymes, boutons rapides ===== */
+/* Une seule discipline sur la religion (choix de Geoffrey, 22 déc. 2026) */
+EXEMPLES["Religionswissenschaft"] = EXEMPLES["Religionswissenschaft"].concat(EXEMPLES["Religionsstudien"] || []);
+Object.values(GROUPES).forEach(list => { const i = list.indexOf("Religionsstudien"); if (i >= 0) list.splice(i, 1); });
 Object.values(GROUPES).forEach(list => list.sort((a,b) => a.localeCompare(b, "de")));
 const QUICK = ["Psychologie","Soziologie","Erziehungswissenschaft","Soziale Arbeit","Kommunikationswissenschaft","Kriminologie"];
 const SYN = {
