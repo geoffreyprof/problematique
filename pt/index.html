@@ -5658,5 +5658,186 @@ route();
   }, true);
 })();
 </script>
+<script>
+
+/* ===== Correctifs audit 23 decembre 2026 : exemples, brouillon, langues ===== */
+(function(){
+"use strict";
+const T = {"seePlan": "Ver o plano de exemplo: ", "noPlanTopic": "Ainda não há plano de exemplo para o tema escolhido: ", "onlyPlan": "O único plano desta disciplina trata de: ", "noPlanDisc": "Ainda não há plano de exemplo para esta disciplina. O plano oferecido trata de: ", "previewTitle": "Prévia do plano de exemplo", "concepts": "Conceitos do plano: ", "replaceWarn": "Se você aplicar este plano, ele substituirá o que você escreveu no seu plano de conceitos. Por enquanto, nada foi alterado.", "applyPlan": "Aplicar este plano ao meu projeto", "keepMine": "Manter meu plano", "mismatch": "Atenção: este plano não trata do tema que você escolheu.", "slotOther": "Exemplo de outro tema, ", "methPreview": "Prévia do exemplo de método", "methNothing": "Nada foi alterado no seu projeto ainda. Esta prévia é só para leitura.", "currentMeth": "Seu método atual: ", "noMeth": "você ainda não escolheu um método.", "newMeth": "Método do exemplo: ", "applyMeth": "Aplicar este método ao meu projeto", "backMine": "Voltar ao meu projeto", "eqFromEx": "Atenção: sua equação ainda vem do plano de exemplo: ", "eqFromEx2": "Confira se ela combina com a sua pergunta antes de copiar.", "qChanged": "Sua pergunta mudou desde que este exemplo foi carregado.", "methFromEx": "Atenção: sua metodologia vem de um exemplo. Confira se ela combina com a sua pergunta antes de copiar.", "copyNoEq": "Copiar meu projeto sem a equação de exemplo", "copied": "Copiado sem a equação de exemplo.", "langWarnA": "Seu rascunho em ", "langWarnB": " continua disponível aqui, neste idioma. Você pode copiá-lo antes de passar para ", "langWarnC": ", ou voltar ao ", "langWarnD": " para reencontrá-lo. Ele não será apagado.", "langGo": "Continuar em ", "langStay": "Ficar aqui", "otherDraftA": "Você tem um rascunho salvo em ", "otherDraftB": ". Ele continua lá, nesse idioma. ", "otherDraftLink": "Reencontrar esse rascunho", "names": {"fr": "francês", "en": "inglês", "de": "alemão", "pt": "português", "es": "espanhol"}};
+const LANG = "pt";
+const $ = id => document.getElementById(id);
+const escH = s => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function planEx(){ try { return PLANS[exDisc] || null; } catch(e){ return null; } }
+function planFallback(){ try { return PLANS[exDisc] || PLANS["Psychologie"]; } catch(e){ return null; } }
+function topicTitle(){ try { return (EXEMPLES[exDisc] && EXEMPLES[exDisc][exIdx] || {}).t || ""; } catch(e){ return ""; } }
+function mismatch(){ return !planEx() || exIdx !== 0; }
+
+/* --- Priorite 1 : bouton nomme par le theme, sujets sans plan signales --- */
+function refreshPlanBtn(){
+  const btn = $("planExample"); if(!btn) return;
+  const ex = planFallback(); if(!ex) return;
+  const label = T.seePlan + ex.sujet;
+  if(btn.textContent !== label) btn.textContent = label;
+  let note = $("planExNote");
+  if(!note){ note = document.createElement("p"); note.id = "planExNote"; note.className = "tree-hint"; note.setAttribute("role","status");
+    btn.insertAdjacentElement("afterend", note); }
+  let txt = "";
+  if(!planEx()) txt = T.noPlanDisc + ex.sujet + ".";
+  else if(exIdx !== 0) txt = T.noPlanTopic + "« " + topicTitle() + " ». " + T.onlyPlan + ex.sujet + ".";
+  if(note.textContent !== txt) note.textContent = txt;
+  note.hidden = !txt;
+}
+function closePanel(id){ const p = $(id); if(p) p.remove(); }
+function showPlanPreview(){
+  closePanel("exPreview");
+  const ex = planFallback(); if(!ex) return;
+  const btn = $("planExample");
+  const p = document.createElement("div"); p.id = "exPreview"; p.className = "audit-fix-panel"; p.setAttribute("role","group");
+  p.innerHTML = "<h4>" + escH(T.previewTitle) + "</h4>"
+    + "<p><b>" + escH(ex.sujet) + "</b></p>"
+    + "<p>" + escH(T.concepts) + ex.concepts.map(c => escH(c.n)).join(" · ") + "</p>"
+    + (mismatch() ? "<p><b>" + escH(T.mismatch) + "</b></p>" : "")
+    + "<p>" + escH(T.replaceWarn) + "</p>"
+    + '<button type="button" class="btn" id="exApply">' + escH(T.applyPlan) + "</button> "
+    + '<button type="button" class="btn ghost" id="exKeep">' + escH(T.keepMine) + "</button>";
+  btn.insertAdjacentElement("afterend", p);
+  $("exKeep").addEventListener("click", () => closePanel("exPreview"));
+  $("exApply").addEventListener("click", () => {
+    loadPlanExample();
+    try { plan.fromExample = true; plan.exSujet = ex.sujet; plan.exQuestion = (data.question || "").trim(); psave(); } catch(e){}
+    closePanel("exPreview"); refreshWarnings();
+  });
+  p.scrollIntoView({block:"nearest"});
+}
+document.addEventListener("click", e => {
+  if(e.target.closest && e.target.closest("#planExample")){
+    e.preventDefault(); e.stopPropagation(); showPlanPreview();
+  }
+}, true);
+
+/* --- Priorite 2a : exemple de methode en lecture seule avant application --- */
+function currentMethText(){
+  try { const ps = methParas(); if(ps && ps.length){ const d = document.createElement("div"); d.innerHTML = ps[0]; return d.textContent.trim(); } } catch(e){}
+  return "";
+}
+function showMethPreview(i, anchor){
+  closePanel("methPreview");
+  const e = METH_EX[exDisc][i]; if(!e) return;
+  const meth = e.t.map((id,k) => { const t = TOOLS.find(x => x.id === id); return (t ? t.nom : id) + (e.v[k] ? " (" + e.v[k].toLowerCase() + ")" : ""); }).join(", ");
+  const cur = currentMethText();
+  const p = document.createElement("div"); p.id = "methPreview"; p.className = "audit-fix-panel"; p.setAttribute("role","group");
+  p.innerHTML = "<h4>" + escH(T.methPreview) + "</h4>"
+    + "<p>" + escH(T.methNothing) + "</p>"
+    + "<p><b>" + escH(T.currentMeth) + "</b>" + escH(cur || T.noMeth) + "</p>"
+    + "<p><b>" + escH(T.newMeth) + "</b>" + escH(meth) + "</p>"
+    + "<p>" + escH(e.c) + "</p>"
+    + '<button type="button" class="btn" id="methApply">' + escH(T.applyMeth) + "</button> "
+    + '<button type="button" class="btn ghost" id="methBack">' + escH(T.backMine) + "</button>";
+  anchor.insertAdjacentElement("afterend", p);
+  $("methBack").addEventListener("click", () => closePanel("methPreview"));
+  $("methApply").addEventListener("click", () => {
+    tree = Object.assign({}, tree, exPath(e), { tools:null, vars:{}, fromExample:true });
+    e.t.forEach((id,k) => { if(e.v[k]) tree.vars[id] = e.v[k]; });
+    closePanel("methPreview"); goStep(4); refreshWarnings();
+  });
+  p.scrollIntoView({block:"nearest"});
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-mex]");
+  if(b){ e.preventDefault(); e.stopPropagation(); showMethPreview(+b.dataset.mex, b); }
+}, true);
+
+/* --- Priorite 2b : origine signalee pres de la copie, copie sans equation d'exemple --- */
+function warnBox(id, anchorEl){
+  let w = $(id);
+  if(!w && anchorEl){ w = document.createElement("div"); w.id = id; w.className = "audit-fix-warn"; w.setAttribute("role","status");
+    anchorEl.insertAdjacentElement("beforebegin", w); }
+  return w;
+}
+function refreshWarnings(){
+  try {
+    if(plan && plan.fromExample && !planHasContent()){ plan.fromExample = false; psave(); }
+    const w = warnBox("eqOriginWarn", $("copyProjet"));
+    if(w){
+      let html = "";
+      if(plan && plan.fromExample){
+        html = "<p><b>" + escH(T.eqFromEx + "« " + (plan.exSujet || "") + " ». ") + "</b>" + escH(T.eqFromEx2) + "</p>";
+        if(plan.exQuestion && (data.question || "").trim() && (data.question || "").trim() !== plan.exQuestion)
+          html += "<p>" + escH(T.qChanged) + "</p>";
+        html += '<button type="button" class="btn ghost" id="copyNoEq">' + escH(T.copyNoEq) + "</button> <span id=\"copyNoEqStatus\" role=\"status\"></span>";
+      }
+      if(tree && tree.fromExample && currentMethText())
+        html += "<p><b>" + escH(T.methFromEx) + "</b></p>";
+      if(w.innerHTML !== html){ w.innerHTML = html;
+        const b = $("copyNoEq");
+        if(b) b.addEventListener("click", () => {
+          const P = projetParts(); const parts = [];
+          if(P.probTxt.length) parts.push(P.probTxt.join("\n\n"));
+          if(P.methTxt) parts.push(P.methTxt.join("\n\n"));
+          navigator.clipboard.writeText(parts.join("\n\n\n")).then(
+            () => { const s = $("copyNoEqStatus"); if(s) s.textContent = T.copied; },
+            () => {});
+        });
+      }
+      w.hidden = !html;
+    }
+  } catch(e){}
+}
+
+/* --- Priorite 3 : changement de langue, brouillon annonce, section preservee --- */
+const KEYS = { fr:"prof20-problematique-v1", en:"prof20-en-problematique-v1", de:"prof20-de-problematique-v1",
+               pt:"prof20-pt-problematique-v1", es:"prof20-es-problematique-v1" };
+function storedDraft(lang){
+  try { const o = JSON.parse(localStorage.getItem(KEYS[lang]) || "{}");
+    return Object.values(o).some(v => typeof v === "string" && v.trim()); } catch(e){ return false; }
+}
+function currentDraft(){
+  try { return Object.values(data).some(v => typeof v === "string" && v.trim())
+    || planHasContent() || !!(tree && tree.appr); } catch(e){ return false; }
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest(".lang-switch a[hreflang]");
+  if(!a) return;
+  const target = a.getAttribute("hreflang");
+  if(!currentDraft()){ if(location.hash && a.href.indexOf("#") < 0) a.href = a.href + location.hash; return; }
+  e.preventDefault(); e.stopPropagation();
+  closePanel("langWarn");
+  const p = document.createElement("div"); p.id = "langWarn"; p.className = "audit-fix-panel"; p.setAttribute("role","alertdialog");
+  p.innerHTML = "<p>" + escH(T.langWarnA + T.names[LANG] + T.langWarnB + T.names[target] + T.langWarnC + T.names[LANG] + T.langWarnD) + "</p>"
+    + '<button type="button" class="btn" id="langGo">' + escH(T.langGo + T.names[target]) + "</button> "
+    + '<button type="button" class="btn ghost" id="langStay">' + escH(T.langStay) + "</button>";
+  const sw = document.querySelector(".lang-switch");
+  if(sw) sw.insertAdjacentElement("afterend", p);
+  $("langStay").addEventListener("click", () => closePanel("langWarn"));
+  $("langGo").addEventListener("click", () => {
+    location.href = a.href + (location.hash && a.href.indexOf("#") < 0 ? location.hash : "");
+  });
+  p.scrollIntoView({block:"nearest"});
+}, true);
+function otherDraftBanner(){
+  if(currentDraft()) return;
+  const other = Object.keys(KEYS).find(l => l !== LANG && storedDraft(l));
+  if(!other) return;
+  const sw = document.querySelector(".lang-switch"); if(!sw || $("otherDraft")) return;
+  const link = sw.querySelector('a[hreflang="' + other + '"]');
+  const p = document.createElement("p"); p.id = "otherDraft"; p.className = "audit-fix-warn"; p.setAttribute("role","status");
+  p.innerHTML = escH(T.otherDraftA + T.names[other] + T.otherDraftB)
+    + (link ? '<a href="' + link.getAttribute("href") + '">' + escH(T.otherDraftLink) + "</a>" : "");
+  sw.insertAdjacentElement("afterend", p);
+}
+const style = document.createElement("style");
+style.textContent = ".audit-fix-panel{border:2px solid currentColor;border-radius:12px;padding:14px 16px;margin:12px 0}"
+  + ".audit-fix-panel h4{margin:0 0 8px}.audit-fix-warn{border-left:4px solid currentColor;padding:8px 12px;margin:12px 0}";
+document.head.appendChild(style);
+function refresh(){ refreshPlanBtn(); refreshWarnings();
+  if(mismatch()) document.querySelectorAll(".slot-ex .ex-n").forEach(el => {
+    if(el.textContent.indexOf(T.slotOther) !== 0) el.textContent = T.slotOther + el.textContent.charAt(0).toLowerCase() + el.textContent.slice(1);
+  }); }
+refresh(); otherDraftBanner();
+setInterval(refresh, 700);
+window.__auditFix = { mismatch, planFallback, topicTitle, storedDraft, currentDraft };
+})();
+
+</script>
 <script data-goatcounter="https://geoffreyprof.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
