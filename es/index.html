@@ -5761,7 +5761,7 @@ function showMethPreview(i, anchor){
   $("methApply").addEventListener("click", () => {
     tree = Object.assign({}, tree, exPath(e), { tools:null, vars:{}, fromExample:true });
     e.t.forEach((id,k) => { if(e.v[k]) tree.vars[id] = e.v[k]; });
-    closePanel("methPreview"); goStep(4); refreshWarnings();
+    closePanel("methPreview"); goPaso(4); refreshWarnings();
   });
   p.scrollIntoView({block:"nearest"});
 }
