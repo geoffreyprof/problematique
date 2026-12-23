@@ -3430,18 +3430,18 @@ GROUPES["Humanities"].push("Québec studies","Study of religion","Translation st
 const VIDEO = { sujet:"_LgOFG9s9s0", importance:"9LsJwfBS81M", contexte:"YtQTEgROAtY",
   connaissances:"Y0HCHXoOsrc", lacune:"Y0HCHXoOsrc", pertinence:"CvOPobhyYfc",
   contribution:"CvOPobhyYfc", question:"AFpIKWivj3Q" };
-const LEVELS = { bac:"Bachelor's degree", maitrise:"Master's degree", doctorat:"PhD / Doctorate", postdoc:"Postdoc" };
-const CYCLES = { bac:"Undergraduate", maitrise:"Graduate (master's)", doctorat:"Doctoral", postdoc:"After the PhD" };
-const LENGTH = { bac:"2 or 3 sentences are enough.", maitrise:"A short paragraph.", doctorat:"One or more well-supported paragraphs.", postdoc:"Several paragraphs, as in a grant application." };
+const LEVELS = { cegep:"CEGEP / College", bac:"Bachelor's degree", maitrise:"Master's degree", doctorat:"PhD / Doctorate", postdoc:"Postdoc" };
+const CYCLES = { cegep:"Before university", bac:"Undergraduate", maitrise:"Graduate (master's)", doctorat:"Doctoral", postdoc:"After the PhD" };
+const LENGTH = { cegep:"1 or 2 simple sentences are enough.", bac:"2 or 3 sentences are enough.", maitrise:"A short paragraph.", doctorat:"One or more well-supported paragraphs.", postdoc:"Several paragraphs, as in a grant application." };
 const LEVELTIP = {
-  sujet:{ bac:"A simple, precise topic is enough.", maitrise:"Your topic must be feasible with your resources, in one or two years.", doctorat:"Your topic must fit into a current scientific debate.", postdoc:"Your topic must extend your dissertation and open a new research program." },
-  importance:{ bac:"One or two serious sources are enough.", maitrise:"Rely on several recent sources.", doctorat:"Show the importance with solid data and recent debates.", postdoc:"Place the importance within the major debates of your field and the priorities of funding agencies." },
-  contexte:{ bac:"Simply name the group studied.", maitrise:"Justify your choice of population with the literature.", doctorat:"Justify your population and show what it brings to the theoretical debate.", postdoc:"Justify your field and show how it extends your previous work." },
-  connaissances:{ bac:"Present one concept and a few studies.", maitrise:"Present the main concepts and compare the studies' results.", doctorat:"Write a critical synthesis: schools of thought, methods and limits of the studies.", postdoc:"Show your command of the field and place your own publications within the literature." },
-  lacune:{ bac:"A clear, simple gap is enough.", maitrise:"Support your gap with a serious literature search.", doctorat:"Your gap must be solid: a very thorough literature search is expected.", postdoc:"Your gap must justify a multi-year project, often for a grant application." },
-  pertinence:{ bac:"One scientific and one practical benefit are enough.", maitrise:"Specify who your results will be useful to.", doctorat:"Show what your dissertation contributes to theory and practice.", postdoc:"Specify the benefits for your field, your partners and society." },
-  contribution:{ bac:"A small novelty is enough: a context or a population.", maitrise:"Show clearly what your study adds.", doctorat:"Originality is central: your contribution must be new and significant.", postdoc:"Show how your project makes you an independent researcher." },
-  question:{ bac:"A clear and feasible question.", maitrise:"One main question, sometimes with sub-questions.", doctorat:"One main question, often with objectives or hypotheses.", postdoc:"One main question, with clear objectives and a method that is feasible within the contract period." }
+  sujet:{ cegep:"Choose a simple topic that interests you and that you can study in one semester.", bac:"A simple, precise topic is enough.", maitrise:"Your topic must be feasible with your resources, in one or two years.", doctorat:"Your topic must fit into a current scientific debate.", postdoc:"Your topic must extend your dissertation and open a new research program." },
+  importance:{ cegep:"One serious source is enough to show that your topic matters.", bac:"One or two serious sources are enough.", maitrise:"Rely on several recent sources.", doctorat:"Show the importance with solid data and recent debates.", postdoc:"Place the importance within the major debates of your field and the priorities of funding agencies." },
+  contexte:{ cegep:"Name the group studied, for example the students at your college.", bac:"Simply name the group studied.", maitrise:"Justify your choice of population with the literature.", doctorat:"Justify your population and show what it brings to the theoretical debate.", postdoc:"Justify your field and show how it extends your previous work." },
+  connaissances:{ cegep:"Explain one concept in your own words and present one or two studies.", bac:"Present one concept and a few studies.", maitrise:"Present the main concepts and compare the studies' results.", doctorat:"Write a critical synthesis: schools of thought, methods and limits of the studies.", postdoc:"Show your command of the field and place your own publications within the literature." },
+  lacune:{ cegep:"Simply say what you did not find in your reading.", bac:"A clear, simple gap is enough.", maitrise:"Support your gap with a serious literature search.", doctorat:"Your gap must be solid: a very thorough literature search is expected.", postdoc:"Your gap must justify a multi-year project, often for a grant application." },
+  pertinence:{ cegep:"Explain in one sentence who your research can help.", bac:"One scientific and one practical benefit are enough.", maitrise:"Specify who your results will be useful to.", doctorat:"Show what your dissertation contributes to theory and practice.", postdoc:"Specify the benefits for your field, your partners and society." },
+  contribution:{ cegep:"You don't need to invent something new: studying a known question in your own setting is enough.", bac:"A small novelty is enough: a context or a population.", maitrise:"Show clearly what your study adds.", doctorat:"Originality is central: your contribution must be new and significant.", postdoc:"Show how your project makes you an independent researcher." },
+  question:{ cegep:"A short, clear question that you can answer in one semester.", bac:"A clear and feasible question.", maitrise:"One main question, sometimes with sub-questions.", doctorat:"One main question, often with objectives or hypotheses.", postdoc:"One main question, with clear objectives and a method that is feasible within the contract period." }
 };
 let level = "bac";
 try { const lv = localStorage.getItem("prof20-en-niveau-v1"); if(LEVELS[lv]) level = lv; } catch(e){}
@@ -3874,7 +3874,7 @@ show(0);
   ta.value = data.objectifs || "";
   if((data.objectifs||"").trim()) document.getElementById("objBox").open = true;
   ta.addEventListener("input", ()=>{ data.objectifs = ta.value; save(); });
-  const OBJ_LEVEL = { bac:"At the bachelor's level, one or two objectives are often enough.", maitrise:"At the master's level, a general objective and two or three specific objectives are usually expected.", doctorat:"At the PhD level, your objectives must be precise and linked to your theoretical framework; hypotheses are expected in quantitative research.", postdoc:"At the postdoc level, your objectives structure the whole research program, often over several years." };
+  const OBJ_LEVEL = { cegep:"At the CEGEP or college level, one clear objective is often enough.", bac:"At the bachelor's level, one or two objectives are often enough.", maitrise:"At the master's level, a general objective and two or three specific objectives are usually expected.", doctorat:"At the PhD level, your objectives must be precise and linked to your theoretical framework; hypotheses are expected in quantitative research.", postdoc:"At the postdoc level, your objectives structure the whole research program, often over several years." };
   const upd = ()=>{ const el = document.getElementById("objLevel"); if(el) el.textContent = OBJ_LEVEL[level] || ""; };
   upd(); document.addEventListener("click", e=>{ if(e.target.closest(".lv")) setTimeout(upd, 0); });
 })();
@@ -4125,10 +4125,10 @@ const BASES = {
 "Film studies":["Film & Television Literature Index","FIAF Index","Érudit"]
 };
 const RES_LEVEL = {
-  bac:"2 ou 3 concepts suffisent. Commence par Google Scholar et le catalogue de ta bibliothèque. Choisis surtout des articles récents, des 10 dernières années.",
-  maitrise:"3 concepts en général. Utilise au moins une base de données de ta discipline. Note tes équations et tes résultats, pour pouvoir refaire ta recherche.",
-  doctorat:"3 ou 4 concepts. Ta recherche doit être très complète : plusieurs bases, en français et en anglais, sans oublier les thèses. Crée des alertes pour suivre les nouveaux articles.",
-  postdoc:"Fais une veille continue : alertes dans les bases et sommaires des revues. Pour une demande de subvention, une revue systématique ou une revue de la portée peut être utile."
+  cegep:"2 concepts are enough. Start with your college library catalogue, then Google Scholar. Choose a few recent articles that are easy to read. Ask your library for help.", bac:"2 or 3 concepts are enough. Start with Google Scholar and your library catalogue. Choose mostly recent articles, from the last 10 years.",
+  maitrise:"Usually 3 concepts. Use at least one database in your discipline. Write down your search strings and your results, so you can repeat your search.",
+  doctorat:"3 or 4 concepts. Your search must be very thorough: several databases, in more than one language if needed, including dissertations. Create alerts to follow new articles.",
+  postdoc:"Keep a continuous watch: database alerts and journal tables of contents. For a grant application, a systematic review or a scoping review can be useful."
 };
 Object.assign(PLANS, {
 "Anticolonial studies": { sujet:"Les savoirs autochtones à l'université", concepts:[
@@ -4784,7 +4784,7 @@ function detectApproach(q){
   return "deux";
 }
 const SIZE = {
-  bac:{ ent:"5 to 8", q:"50 to 100" }, maitrise:{ ent:"8 to 15", q:"100 to 300" },
+  cegep:{ ent:"3 to 5", q:"30 to 50" }, bac:{ ent:"5 to 8", q:"50 to 100" }, maitrise:{ ent:"8 to 15", q:"100 to 300" },
   doctorat:{ ent:"15 to 30", q:"300 or more" }, postdoc:{ ent:"20 to 40", q:"several hundred" }
 };
 function myPopulation(){

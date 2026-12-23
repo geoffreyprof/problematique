@@ -3428,18 +3428,18 @@ GROUPES["Sciences humaines"].push("Études québécoises","Études religieuses",
 const VIDEO = { sujet:"_LgOFG9s9s0", importance:"9LsJwfBS81M", contexte:"YtQTEgROAtY",
   connaissances:"Y0HCHXoOsrc", lacune:"Y0HCHXoOsrc", pertinence:"CvOPobhyYfc",
   contribution:"CvOPobhyYfc", question:"AFpIKWivj3Q" };
-const LEVELS = { bac:"Baccalauréat / Licence", maitrise:"Maîtrise / Master", doctorat:"Doctorat / Ph. D.", postdoc:"Postdoctorat" };
-const CYCLES = { bac:"1er cycle", maitrise:"2e cycle", doctorat:"3e cycle", postdoc:"Après le doctorat" };
-const LENGTH = { bac:"2 ou 3 phrases suffisent.", maitrise:"Un court paragraphe.", doctorat:"Un ou plusieurs paragraphes, bien appuyés.", postdoc:"Plusieurs paragraphes, comme dans une demande de subvention." };
+const LEVELS = { cegep:"Cégep / Collégial", bac:"Baccalauréat / Licence", maitrise:"Maîtrise / Master", doctorat:"Doctorat / Ph. D.", postdoc:"Postdoctorat" };
+const CYCLES = { cegep:"Avant l'université", bac:"1er cycle", maitrise:"2e cycle", doctorat:"3e cycle", postdoc:"Après le doctorat" };
+const LENGTH = { cegep:"1 ou 2 phrases simples suffisent.", bac:"2 ou 3 phrases suffisent.", maitrise:"Un court paragraphe.", doctorat:"Un ou plusieurs paragraphes, bien appuyés.", postdoc:"Plusieurs paragraphes, comme dans une demande de subvention." };
 const LEVELTIP = {
-  sujet:{ bac:"Un sujet simple et précis suffit.", maitrise:"Ton sujet doit pouvoir être étudié avec tes moyens, en un ou deux ans.", doctorat:"Ton sujet doit s'inscrire dans un débat scientifique actuel.", postdoc:"Ton sujet doit prolonger ta thèse et ouvrir un nouveau programme de recherche." },
-  importance:{ bac:"Une ou deux sources sérieuses suffisent.", maitrise:"Appuie-toi sur plusieurs sources récentes.", doctorat:"Montre l'importance avec des données solides et des débats récents.", postdoc:"Situe l'importance dans les grands débats de ton champ et les priorités des organismes de financement." },
-  contexte:{ bac:"Nomme simplement le groupe étudié.", maitrise:"Justifie le choix de ta population avec des écrits.", doctorat:"Justifie ta population et montre ce qu'elle apporte au débat théorique.", postdoc:"Justifie ton terrain et montre comment il élargit tes travaux précédents." },
-  connaissances:{ bac:"Présente un concept et quelques études.", maitrise:"Présente les concepts principaux et compare les résultats des études.", doctorat:"Fais une synthèse critique : courants, méthodes et limites des études.", postdoc:"Montre ta maîtrise du champ et situe tes propres publications dans les écrits." },
-  lacune:{ bac:"Une lacune claire et simple suffit.", maitrise:"Appuie ta lacune sur une recherche documentaire sérieuse.", doctorat:"Ta lacune doit être solide : on attend une recherche documentaire très complète.", postdoc:"Ta lacune doit justifier un projet de plusieurs années, souvent pour une demande de subvention." },
-  pertinence:{ bac:"Une retombée scientifique et une retombée pratique suffisent.", maitrise:"Précise à qui tes résultats seront utiles.", doctorat:"Montre l'apport de ta thèse pour la théorie et pour la pratique.", postdoc:"Précise les retombées pour ton champ, tes partenaires et la société." },
-  contribution:{ bac:"Une petite nouveauté suffit : un contexte ou une population.", maitrise:"Montre clairement ce que ton étude ajoute.", doctorat:"L'originalité est centrale : ton apport doit être neuf et important.", postdoc:"Montre en quoi ton projet fait de toi une chercheuse ou un chercheur autonome." },
-  question:{ bac:"Une question claire et faisable.", maitrise:"Une question principale, parfois avec des sous-questions.", doctorat:"Une question principale, souvent avec des objectifs ou des hypothèses.", postdoc:"Une question principale, avec des objectifs clairs et une méthode faisable dans la durée du contrat." }
+  sujet:{ cegep:"Choisis un sujet simple, qui t'intéresse et que tu peux étudier en une session.", bac:"Un sujet simple et précis suffit.", maitrise:"Ton sujet doit pouvoir être étudié avec tes moyens, en un ou deux ans.", doctorat:"Ton sujet doit s'inscrire dans un débat scientifique actuel.", postdoc:"Ton sujet doit prolonger ta thèse et ouvrir un nouveau programme de recherche." },
+  importance:{ cegep:"Une source sérieuse suffit pour montrer que ton sujet compte.", bac:"Une ou deux sources sérieuses suffisent.", maitrise:"Appuie-toi sur plusieurs sources récentes.", doctorat:"Montre l'importance avec des données solides et des débats récents.", postdoc:"Situe l'importance dans les grands débats de ton champ et les priorités des organismes de financement." },
+  contexte:{ cegep:"Nomme le groupe étudié, par exemple les étudiantes et étudiants de ton cégep.", bac:"Nomme simplement le groupe étudié.", maitrise:"Justifie le choix de ta population avec des écrits.", doctorat:"Justifie ta population et montre ce qu'elle apporte au débat théorique.", postdoc:"Justifie ton terrain et montre comment il élargit tes travaux précédents." },
+  connaissances:{ cegep:"Explique un concept avec tes mots et présente une ou deux études.", bac:"Présente un concept et quelques études.", maitrise:"Présente les concepts principaux et compare les résultats des études.", doctorat:"Fais une synthèse critique : courants, méthodes et limites des études.", postdoc:"Montre ta maîtrise du champ et situe tes propres publications dans les écrits." },
+  lacune:{ cegep:"Dis simplement ce que tu n'as pas trouvé dans tes lectures.", bac:"Une lacune claire et simple suffit.", maitrise:"Appuie ta lacune sur une recherche documentaire sérieuse.", doctorat:"Ta lacune doit être solide : on attend une recherche documentaire très complète.", postdoc:"Ta lacune doit justifier un projet de plusieurs années, souvent pour une demande de subvention." },
+  pertinence:{ cegep:"Explique en une phrase à qui ta recherche peut servir.", bac:"Une retombée scientifique et une retombée pratique suffisent.", maitrise:"Précise à qui tes résultats seront utiles.", doctorat:"Montre l'apport de ta thèse pour la théorie et pour la pratique.", postdoc:"Précise les retombées pour ton champ, tes partenaires et la société." },
+  contribution:{ cegep:"Pas besoin d'inventer du nouveau : étudier une question connue dans ton milieu suffit.", bac:"Une petite nouveauté suffit : un contexte ou une population.", maitrise:"Montre clairement ce que ton étude ajoute.", doctorat:"L'originalité est centrale : ton apport doit être neuf et important.", postdoc:"Montre en quoi ton projet fait de toi une chercheuse ou un chercheur autonome." },
+  question:{ cegep:"Une question courte et claire, à laquelle tu peux répondre en une session.", bac:"Une question claire et faisable.", maitrise:"Une question principale, parfois avec des sous-questions.", doctorat:"Une question principale, souvent avec des objectifs ou des hypothèses.", postdoc:"Une question principale, avec des objectifs clairs et une méthode faisable dans la durée du contrat." }
 };
 let level = "bac";
 try { const lv = localStorage.getItem("prof20-niveau-v1"); if(LEVELS[lv]) level = lv; } catch(e){}
@@ -3872,7 +3872,7 @@ show(0);
   ta.value = data.objectifs || "";
   if((data.objectifs||"").trim()) document.getElementById("objBox").open = true;
   ta.addEventListener("input", ()=>{ data.objectifs = ta.value; save(); });
-  const OBJ_LEVEL = { bac:"Au baccalauréat, un ou deux objectifs suffisent souvent.", maitrise:"À la maîtrise, on attend en général un objectif général et deux ou trois objectifs spécifiques.", doctorat:"Au doctorat, tes objectifs doivent être précis et liés à ton cadre théorique ; les hypothèses sont attendues en quantitatif.", postdoc:"Au postdoctorat, tes objectifs structurent tout le programme de recherche, souvent sur plusieurs années." };
+  const OBJ_LEVEL = { cegep:"Au cégep, un objectif clair suffit souvent.", bac:"Au baccalauréat, un ou deux objectifs suffisent souvent.", maitrise:"À la maîtrise, on attend en général un objectif général et deux ou trois objectifs spécifiques.", doctorat:"Au doctorat, tes objectifs doivent être précis et liés à ton cadre théorique ; les hypothèses sont attendues en quantitatif.", postdoc:"Au postdoctorat, tes objectifs structurent tout le programme de recherche, souvent sur plusieurs années." };
   const upd = ()=>{ const el = document.getElementById("objLevel"); if(el) el.textContent = OBJ_LEVEL[level] || ""; };
   upd(); document.addEventListener("click", e=>{ if(e.target.closest(".lv")) setTimeout(upd, 0); });
 })();
@@ -4123,7 +4123,7 @@ const BASES = {
 "Études cinématographiques":["Film & Television Literature Index","FIAF Index","Érudit"]
 };
 const RES_LEVEL = {
-  bac:"2 ou 3 concepts suffisent. Commence par Google Scholar et le catalogue de ta bibliothèque. Choisis surtout des articles récents, des 10 dernières années.",
+  cegep:"2 concepts suffisent. Commence par le catalogue de la bibliothèque de ton cégep, puis Google Scholar. Choisis quelques articles récents et faciles à lire. Demande de l'aide à ta bibliothèque.", bac:"2 ou 3 concepts suffisent. Commence par Google Scholar et le catalogue de ta bibliothèque. Choisis surtout des articles récents, des 10 dernières années.",
   maitrise:"3 concepts en général. Utilise au moins une base de données de ta discipline. Note tes équations et tes résultats, pour pouvoir refaire ta recherche.",
   doctorat:"3 ou 4 concepts. Ta recherche doit être très complète : plusieurs bases, en français et en anglais, sans oublier les thèses. Crée des alertes pour suivre les nouveaux articles.",
   postdoc:"Fais une veille continue : alertes dans les bases et sommaires des revues. Pour une demande de subvention, une revue systématique ou une revue de la portée peut être utile."
@@ -4788,7 +4788,7 @@ function detectApproach(q){
   return "deux";
 }
 const SIZE = {
-  bac:{ ent:"5 à 8", q:"50 à 100" }, maitrise:{ ent:"8 à 15", q:"100 à 300" },
+  cegep:{ ent:"3 à 5", q:"30 à 50" }, bac:{ ent:"5 à 8", q:"50 à 100" }, maitrise:{ ent:"8 à 15", q:"100 à 300" },
   doctorat:{ ent:"15 à 30", q:"300 et plus" }, postdoc:{ ent:"20 à 40", q:"plusieurs centaines" }
 };
 function myPopulation(){

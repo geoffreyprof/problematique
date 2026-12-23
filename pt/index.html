@@ -3440,18 +3440,18 @@ GROUPES["Ciências humanas"].push("Estudos do Quebec","Estudos religiosos","Trad
 const VIDEO = { sujet:"_LgOFG9s9s0", importance:"9LsJwfBS81M", contexte:"YtQTEgROAtY",
   connaissances:"Y0HCHXoOsrc", lacune:"Y0HCHXoOsrc", pertinence:"CvOPobhyYfc",
   contribution:"CvOPobhyYfc", question:"AFpIKWivj3Q" };
-const LEVELS = { bac:"Graduação", maitrise:"Mestrado", doctorat:"Doutorado / Ph.D.", postdoc:"Pós-doutorado" };
-const CYCLES = { bac:"1º ciclo", maitrise:"2º ciclo", doctorat:"3º ciclo", postdoc:"Depois do doutorado" };
-const LENGTH = { bac:"2 ou 3 frases bastam.", maitrise:"Um parágrafo curto.", doctorat:"Um ou vários parágrafos, bem fundamentados.", postdoc:"Vários parágrafos, como num solicitação de financiamento." };
+const LEVELS = { cegep:"Cégep / Colegial", bac:"Graduação", maitrise:"Mestrado", doctorat:"Doutorado / Ph.D.", postdoc:"Pós-doutorado" };
+const CYCLES = { cegep:"Antes da universidade", bac:"1º ciclo", maitrise:"2º ciclo", doctorat:"3º ciclo", postdoc:"Depois do doutorado" };
+const LENGTH = { cegep:"1 ou 2 frases simples bastam.", bac:"2 ou 3 frases bastam.", maitrise:"Um parágrafo curto.", doctorat:"Um ou vários parágrafos, bem fundamentados.", postdoc:"Vários parágrafos, como num solicitação de financiamento." };
 const LEVELTIP = {
-  sujet:{ bac:"Um tema simples e preciso basta.", maitrise:"Seu tema deve poder ser estudado com os recursos que você tem, em um ou dois anos.", doctorat:"Seu tema deve inserir-se em um debate científico atual.", postdoc:"Seu tema deve dar continuidade à sua tese e abrir um novo programa de pesquisa." },
-  importance:{ bac:"Uma ou duas fontes sérias bastam.", maitrise:"Apoie-se em várias fontes recentes.", doctorat:"Mostre a importância com dados sólidos e debates recentes.", postdoc:"Situe a importância nos grandes debates do seu campo e nas prioridades das agências de fomento." },
-  contexte:{ bac:"Indique simplesmente o grupo estudado.", maitrise:"Justifique a escolha da sua população com a literatura.", doctorat:"Justifique sua população e mostre o que ela traz ao debate teórico.", postdoc:"Justifique seu campo e mostre como ele amplia seus trabalhos anteriores." },
-  connaissances:{ bac:"Apresente um conceito e alguns estudos.", maitrise:"Apresente os conceitos principais e compare os resultados dos estudos.", doctorat:"Faça uma síntese crítica: correntes, métodos e limites dos estudos.", postdoc:"Mostre seu domínio da área e situe suas próprias publicações na literatura." },
-  lacune:{ bac:"Uma lacuna clara e simples basta.", maitrise:"Apoie sua lacuna em uma pesquisa documental séria.", doctorat:"Sua lacuna deve ser sólida: espera-se uma pesquisa documental muito completa.", postdoc:"Sua lacuna deve justificar um projeto de vários anos, muitas vezes para um solicitação de financiamento." },
-  pertinence:{ bac:"Uma contribuição científica e uma contribuição prática bastam.", maitrise:"Indique com precisão para quem seus resultados serão úteis.", doctorat:"Mostre a contribuição da sua tese para a teoria e para a prática.", postdoc:"Indique com precisão as contribuições para seu campo, seus parceiros e a sociedade." },
-  contribution:{ bac:"Uma pequena novidade basta: um contexto ou uma população.", maitrise:"Mostre claramente o que seu estudo acrescenta.", doctorat:"A originalidade é central: sua contribuição deve ser nova e importante.", postdoc:"Mostre de que forma seu projeto faz de você uma pesquisadora ou um pesquisador autônomo." },
-  question:{ bac:"Uma pergunta clara e viável.", maitrise:"Uma pergunta principal, às vezes com subperguntas.", doctorat:"Uma pergunta principal, muitas vezes com objetivos ou hipóteses.", postdoc:"Uma pergunta principal, com objetivos claros e um método viável durante o contrato." }
+  sujet:{ cegep:"Escolha um tema simples, que interesse a você e que possa ser estudado em um semestre.", bac:"Um tema simples e preciso basta.", maitrise:"Seu tema deve poder ser estudado com os recursos que você tem, em um ou dois anos.", doctorat:"Seu tema deve inserir-se em um debate científico atual.", postdoc:"Seu tema deve dar continuidade à sua tese e abrir um novo programa de pesquisa." },
+  importance:{ cegep:"Uma fonte séria basta para mostrar que seu tema importa.", bac:"Uma ou duas fontes sérias bastam.", maitrise:"Apoie-se em várias fontes recentes.", doctorat:"Mostre a importância com dados sólidos e debates recentes.", postdoc:"Situe a importância nos grandes debates do seu campo e nas prioridades das agências de fomento." },
+  contexte:{ cegep:"Indique o grupo estudado, por exemplo, os estudantes da sua instituição.", bac:"Indique simplesmente o grupo estudado.", maitrise:"Justifique a escolha da sua população com a literatura.", doctorat:"Justifique sua população e mostre o que ela traz ao debate teórico.", postdoc:"Justifique seu campo e mostre como ele amplia seus trabalhos anteriores." },
+  connaissances:{ cegep:"Explique um conceito com suas palavras e apresente um ou dois estudos.", bac:"Apresente um conceito e alguns estudos.", maitrise:"Apresente os conceitos principais e compare os resultados dos estudos.", doctorat:"Faça uma síntese crítica: correntes, métodos e limites dos estudos.", postdoc:"Mostre seu domínio da área e situe suas próprias publicações na literatura." },
+  lacune:{ cegep:"Diga simplesmente o que você não encontrou nas suas leituras.", bac:"Uma lacuna clara e simples basta.", maitrise:"Apoie sua lacuna em uma pesquisa documental séria.", doctorat:"Sua lacuna deve ser sólida: espera-se uma pesquisa documental muito completa.", postdoc:"Sua lacuna deve justificar um projeto de vários anos, muitas vezes para um solicitação de financiamento." },
+  pertinence:{ cegep:"Explique em uma frase a quem sua pesquisa pode servir.", bac:"Uma contribuição científica e uma contribuição prática bastam.", maitrise:"Indique com precisão para quem seus resultados serão úteis.", doctorat:"Mostre a contribuição da sua tese para a teoria e para a prática.", postdoc:"Indique com precisão as contribuições para seu campo, seus parceiros e a sociedade." },
+  contribution:{ cegep:"Não é preciso inventar algo novo: basta estudar uma pergunta conhecida no seu meio.", bac:"Uma pequena novidade basta: um contexto ou uma população.", maitrise:"Mostre claramente o que seu estudo acrescenta.", doctorat:"A originalidade é central: sua contribuição deve ser nova e importante.", postdoc:"Mostre de que forma seu projeto faz de você uma pesquisadora ou um pesquisador autônomo." },
+  question:{ cegep:"Uma pergunta curta e clara, que você possa responder em um semestre.", bac:"Uma pergunta clara e viável.", maitrise:"Uma pergunta principal, às vezes com subperguntas.", doctorat:"Uma pergunta principal, muitas vezes com objetivos ou hipóteses.", postdoc:"Uma pergunta principal, com objetivos claros e um método viável durante o contrato." }
 };
 let level = "bac";
 try { const lv = localStorage.getItem("prof20-pt-niveau-v1"); if(LEVELS[lv]) level = lv; } catch(e){}
@@ -3884,7 +3884,7 @@ show(0);
   ta.value = data.objectifs || "";
   if((data.objectifs||"").trim()) document.getElementById("objBox").open = true;
   ta.addEventListener("input", ()=>{ data.objectifs = ta.value; save(); });
-  const OBJ_LEVEL = { bac:"Na graduação, um ou dois objetivos bastam muitas vezes.", maitrise:"No mestrado, espera-se em geral um objetivo geral e dois ou três objetivos específicos.", doctorat:"No doutorado, seus objetivos precisam ser precisos e estar ligados ao seu referencial teórico; no quantitativo, espera-se também hipóteses.", postdoc:"No pós-doutorado, seus objetivos estruturam todo o programa de pesquisa, muitas vezes ao longo de vários anos." };
+  const OBJ_LEVEL = { cegep:"No nível colegial, um objetivo claro costuma bastar.", bac:"Na graduação, um ou dois objetivos bastam muitas vezes.", maitrise:"No mestrado, espera-se em geral um objetivo geral e dois ou três objetivos específicos.", doctorat:"No doutorado, seus objetivos precisam ser precisos e estar ligados ao seu referencial teórico; no quantitativo, espera-se também hipóteses.", postdoc:"No pós-doutorado, seus objetivos estruturam todo o programa de pesquisa, muitas vezes ao longo de vários anos." };
   const upd = ()=>{ const el = document.getElementById("objLevel"); if(el) el.textContent = OBJ_LEVEL[level] || ""; };
   upd(); document.addEventListener("click", e=>{ if(e.target.closest(".lv")) setTimeout(upd, 0); });
 })();
@@ -4136,7 +4136,7 @@ const BASES = {
 "Estudos cinematográficos":["Film & Television Literature Index","FIAF Index","Érudit"]
 };
 const RES_LEVEL = {
-  bac:"2 ou 3 conceitos bastam. Comece pelo Google Scholar e pelo catálogo da sua biblioteca. Escolha principalmente artigos recentes, dos últimos 10 anos.",
+  cegep:"2 conceitos bastam. Comece pelo catálogo da biblioteca da sua instituição e depois use o Google Scholar. Escolha alguns artigos recentes e fáceis de ler. Peça ajuda na sua biblioteca.", bac:"2 ou 3 conceitos bastam. Comece pelo Google Scholar e pelo catálogo da sua biblioteca. Escolha principalmente artigos recentes, dos últimos 10 anos.",
   maitrise:"3 conceitos em geral. Use pelo menos um banco de dados da sua disciplina. Anote suas equações e seus resultados, para poder reproduzir sua busca.",
   doctorat:"3 ou 4 conceitos. Sua pesquisa deve ser muito completa: vários bancos de dados, em francês e em inglês, sem esquecer as teses. Crie alertas para acompanhar os artigos novos.",
   postdoc:"Faça um monitoramento contínuo: alertas de novos artigos e de sumários de revistas. Para uma solicitação de financiamento, uma revisão sistemática ou uma revisão de escopo pode ser útil."
@@ -4803,7 +4803,7 @@ function detectApproach(q){
   return "deux";
 }
 const SIZE = {
-  bac:{ ent:"de 5 a 8", q:"de 50 a 100" }, maitrise:{ ent:"de 8 a 15", q:"de 100 a 300" },
+  cegep:{ ent:"de 3 a 5", q:"de 30 a 50" }, bac:{ ent:"de 5 a 8", q:"de 50 a 100" }, maitrise:{ ent:"de 8 a 15", q:"de 100 a 300" },
   doctorat:{ ent:"de 15 a 30", q:"300 ou mais" }, postdoc:{ ent:"de 20 a 40", q:"várias centenas" }
 };
 function myPopulation(){

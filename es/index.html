@@ -3448,18 +3448,18 @@ GROUPES["Ciencias sociales y humanidades"].push("Estudios de Quebec","Estudios r
 const VIDEO = { sujet:"_LgOFG9s9s0", importance:"9LsJwfBS81M", contexte:"YtQTEgROAtY",
   connaissances:"Y0HCHXoOsrc", lacune:"Y0HCHXoOsrc", pertinence:"CvOPobhyYfc",
   contribution:"CvOPobhyYfc", question:"AFpIKWivj3Q" };
-const LEVELS = { bac:"Licenciatura", maitrise:"Maestría", doctorat:"Doctorado", postdoc:"Posdoctorado" };
-const CYCLES = { bac:"1.er ciclo", maitrise:"2.º ciclo", doctorat:"3.º ciclo", postdoc:"Después del doctorado" };
-const LENGTH = { bac:"2 o 3 frases bastan.", maitrise:"Un párrafo corto.", doctorat:"Uno o varios párrafos, bien fundamentados.", postdoc:"Varios párrafos, como en una solicitud de financiación." };
+const LEVELS = { cegep:"Cégep / Nivel colegial", bac:"Licenciatura", maitrise:"Maestría", doctorat:"Doctorado", postdoc:"Posdoctorado" };
+const CYCLES = { cegep:"Antes de la universidad", bac:"1.er ciclo", maitrise:"2.º ciclo", doctorat:"3.º ciclo", postdoc:"Después del doctorado" };
+const LENGTH = { cegep:"1 o 2 frases sencillas bastan.", bac:"2 o 3 frases bastan.", maitrise:"Un párrafo corto.", doctorat:"Uno o varios párrafos, bien fundamentados.", postdoc:"Varios párrafos, como en una solicitud de financiación." };
 const LEVELTIP = {
-  sujet:{ bac:"Un tema sencillo y preciso basta.", maitrise:"Tu tema debe poder estudiarse con tus medios, en uno o dos años.", doctorat:"Tu tema debe situarse en un debate científico actual.", postdoc:"Tu tema debe prolongar tu tesis y abrir un nuevo programa de investigación." },
-  importance:{ bac:"Una o dos fuentes serias bastan.", maitrise:"Apóyate en varias fuentes recientes.", doctorat:"Muestra la importancia con datos sólidos y debates recientes.", postdoc:"Sitúa la importancia en los grandes debates de tu campo y en las prioridades de los organismos de financiación." },
-  contexte:{ bac:"Nombra simplemente el grupo estudiado.", maitrise:"Justifica la elección de tu población con la literatura.", doctorat:"Justifica tu población y muestra qué aporta al debate teórico.", postdoc:"Justifica tu campo de estudio y muestra cómo amplía tus trabajos anteriores." },
-  connaissances:{ bac:"Presenta un concepto y algunos estudios.", maitrise:"Presenta los conceptos principales y compara los resultados de los estudios.", doctorat:"Haz una síntesis crítica: corrientes, métodos y límites de los estudios.", postdoc:"Muestra tu dominio del campo y sitúa tus propias publicaciones en la literatura." },
-  lacune:{ bac:"Una laguna clara y sencilla basta.", maitrise:"Apoya tu laguna en una búsqueda documental seria.", doctorat:"Tu laguna debe ser sólida: se espera una búsqueda documental muy completa.", postdoc:"Tu laguna debe justificar un proyecto de varios años, a menudo para una solicitud de financiación." },
-  pertinence:{ bac:"Una aporte científica y una aporte práctica bastan.", maitrise:"Precisa a quién serán útiles tus resultados.", doctorat:"Muestra la aporte de tu tesis a la teoría y a la práctica.", postdoc:"Precisa las aportes para tu campo, tus colaboradores y la sociedad." },
-  contribution:{ bac:"Una pequeña novedad basta: un contexto o una población.", maitrise:"Muestra claramente qué añade tu estudio.", doctorat:"La originalidad es central: tu aporte debe ser nueva e importante.", postdoc:"Muestra de qué manera tu proyecto te convierte en una investigadora autónoma o un investigador autónomo." },
-  question:{ bac:"Una pregunta clara y viable.", maitrise:"Una pregunta principal, a veces con subpreguntas.", doctorat:"Una pregunta principal, a menudo con objetivos o hipótesis.", postdoc:"Una pregunta principal, con objetivos claros y un método viable durante la vigencia del contrato." }
+  sujet:{ cegep:"Elige un tema sencillo, que te interese y que puedas estudiar en un semestre.", bac:"Un tema sencillo y preciso basta.", maitrise:"Tu tema debe poder estudiarse con tus medios, en uno o dos años.", doctorat:"Tu tema debe situarse en un debate científico actual.", postdoc:"Tu tema debe prolongar tu tesis y abrir un nuevo programa de investigación." },
+  importance:{ cegep:"Una fuente seria basta para mostrar que tu tema importa.", bac:"Una o dos fuentes serias bastan.", maitrise:"Apóyate en varias fuentes recientes.", doctorat:"Muestra la importancia con datos sólidos y debates recientes.", postdoc:"Sitúa la importancia en los grandes debates de tu campo y en las prioridades de los organismos de financiación." },
+  contexte:{ cegep:"Nombra el grupo estudiado, por ejemplo, el estudiantado de tu centro.", bac:"Nombra simplemente el grupo estudiado.", maitrise:"Justifica la elección de tu población con la literatura.", doctorat:"Justifica tu población y muestra qué aporta al debate teórico.", postdoc:"Justifica tu campo de estudio y muestra cómo amplía tus trabajos anteriores." },
+  connaissances:{ cegep:"Explica un concepto con tus palabras y presenta uno o dos estudios.", bac:"Presenta un concepto y algunos estudios.", maitrise:"Presenta los conceptos principales y compara los resultados de los estudios.", doctorat:"Haz una síntesis crítica: corrientes, métodos y límites de los estudios.", postdoc:"Muestra tu dominio del campo y sitúa tus propias publicaciones en la literatura." },
+  lacune:{ cegep:"Di simplemente lo que no encontraste en tus lecturas.", bac:"Una laguna clara y sencilla basta.", maitrise:"Apoya tu laguna en una búsqueda documental seria.", doctorat:"Tu laguna debe ser sólida: se espera una búsqueda documental muy completa.", postdoc:"Tu laguna debe justificar un proyecto de varios años, a menudo para una solicitud de financiación." },
+  pertinence:{ cegep:"Explica en una frase a quién puede servir tu investigación.", bac:"Una aporte científica y una aporte práctica bastan.", maitrise:"Precisa a quién serán útiles tus resultados.", doctorat:"Muestra la aporte de tu tesis a la teoría y a la práctica.", postdoc:"Precisa las aportes para tu campo, tus colaboradores y la sociedad." },
+  contribution:{ cegep:"No hace falta inventar algo nuevo: basta con estudiar una pregunta conocida en tu entorno.", bac:"Una pequeña novedad basta: un contexto o una población.", maitrise:"Muestra claramente qué añade tu estudio.", doctorat:"La originalidad es central: tu aporte debe ser nueva e importante.", postdoc:"Muestra de qué manera tu proyecto te convierte en una investigadora autónoma o un investigador autónomo." },
+  question:{ cegep:"Una pregunta corta y clara, que puedas responder en un semestre.", bac:"Una pregunta clara y viable.", maitrise:"Una pregunta principal, a veces con subpreguntas.", doctorat:"Una pregunta principal, a menudo con objetivos o hipótesis.", postdoc:"Una pregunta principal, con objetivos claros y un método viable durante la vigencia del contrato." }
 };
 let level = "bac";
 try { const lv = localStorage.getItem("prof20-es-niveau-v1"); if(LEVELS[lv]) level = lv; } catch(e){}
@@ -3893,7 +3893,7 @@ show(0);
   ta.value = data.objectifs || "";
   if((data.objectifs||"").trim()) document.getElementById("objBox").open = true;
   ta.addEventListener("input", ()=>{ data.objectifs = ta.value; save(); });
-  const OBJ_LEVEL = { bac:"En la licenciatura, uno o dos objetivos suelen bastar.", maitrise:"En el maestría, se espera en general un objetivo general y dos o tres objetivos específicos.", doctorat:"En el doctorado, tus objetivos deben ser precisos y estar vinculados a tu marco teórico; las hipótesis se esperan en los enfoques cuantitativos.", postdoc:"En el posdoctorado, tus objetivos estructuran todo el programa de investigación, a menudo durante varios años." };
+  const OBJ_LEVEL = { cegep:"En el nivel colegial, un objetivo claro suele bastar.", bac:"En la licenciatura, uno o dos objetivos suelen bastar.", maitrise:"En el maestría, se espera en general un objetivo general y dos o tres objetivos específicos.", doctorat:"En el doctorado, tus objetivos deben ser precisos y estar vinculados a tu marco teórico; las hipótesis se esperan en los enfoques cuantitativos.", postdoc:"En el posdoctorado, tus objetivos estructuran todo el programa de investigación, a menudo durante varios años." };
   const upd = ()=>{ const el = document.getElementById("objLevel"); if(el) el.textContent = OBJ_LEVEL[level] || ""; };
   upd(); document.addEventListener("click", e=>{ if(e.target.closest(".lv")) setTimeout(upd, 0); });
 })();
@@ -4144,7 +4144,7 @@ const BASES = {
 "Estudios cinematográficos":["Film & Television Literature Index","FIAF Index","Érudit"]
 };
 const RES_LEVEL = {
-  bac:"2 o 3 conceptos bastan. Empieza por Google Scholar y el catálogo de tu biblioteca. Elige sobre todo artículos recientes, de los últimos 10 años.",
+  cegep:"2 conceptos bastan. Empieza por el catálogo de la biblioteca de tu centro y sigue con Google Scholar. Elige algunos artículos recientes y fáciles de leer. Pide ayuda en tu biblioteca.", bac:"2 o 3 conceptos bastan. Empieza por Google Scholar y el catálogo de tu biblioteca. Elige sobre todo artículos recientes, de los últimos 10 años.",
   maitrise:"3 conceptos en general. Utiliza al menos una base de datos de tu disciplina. Anota tus ecuaciones y tus resultados, para poder rehacer tu búsqueda.",
   doctorat:"3 o 4 conceptos. Tu búsqueda debe ser muy completa: varias bases, en español, francés e inglés, sin olvidar las tesis. Crea alertas para seguir los artículos nuevos.",
   postdoc:"Mantén una alerta permanente: alertas en las bases e índices de las revistas. Para una solicitud de financiación, una revisión sistemática o una revisión exploratoria puede ser útil."
@@ -4831,7 +4831,7 @@ function detectApproach(q){
   return "deux";
 }
 const SIZE = {
-  bac:{ ent:"de 5 a 8", q:"de 50 a 100" }, maitrise:{ ent:"de 8 a 15", q:"de 100 a 300" },
+  cegep:{ ent:"de 3 a 5", q:"de 30 a 50" }, bac:{ ent:"de 5 a 8", q:"de 50 a 100" }, maitrise:{ ent:"de 8 a 15", q:"de 100 a 300" },
   doctorat:{ ent:"de 15 a 30", q:"300 o más" }, postdoc:{ ent:"de 20 a 40", q:"varios cientos de" }
 };
 function myPopulation(){
